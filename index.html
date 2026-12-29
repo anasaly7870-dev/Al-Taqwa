@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#2563eb" id="metaTheme">
-<title>Al-Taqwa — Quran, Dua, Test, Tasbih, Kalima</title>
+<title>Al-Taqwa — Quran, Dua, Test, Tasbih, Naat, Kalima</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -21,8 +21,9 @@
     --blue: #2563eb;
     --green: #16a34a;
     --red: #dc2626;
-    --ar-size: 28px;
+    --ar-size: 27px;
     --meaning-size: 15px;
+    --anim-ms: 180ms;
     --shadow: 0 2px 10px rgba(15,23,42,0.06);
   }
   body.dark {
@@ -32,9 +33,13 @@
     --text: #f8fafc;
     --muted: #94a3b8;
     --border: #334155;
-    --accent-soft: rgba(37,99,235,0.2);
+    --accent-soft: rgba(37,99,235,0.22);
     --shadow: 0 2px 12px rgba(0,0,0,0.35);
   }
+  body.fps-low { --anim-ms: 0ms; }
+  body.fps-mid { --anim-ms: 180ms; }
+  body.fps-high { --anim-ms: 260ms; }
+
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
     margin: 0; padding: 0;
@@ -62,29 +67,30 @@
     margin: 0 auto;
     min-height: 100vh;
     background: var(--bg);
-    padding-bottom: 104px;
+    padding-bottom: 108px;
     box-shadow: 0 0 24px rgba(15,23,42,0.06);
   }
   header.topbar {
     position: sticky; top: 0; z-index: 40;
     background: var(--bg);
     border-bottom: 1px solid var(--border);
-    padding: 12px 16px;
+    padding: 10px 14px;
     display: flex; align-items: center; justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
   }
-  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
   .brand-icon {
-    width: 38px; height: 38px; border-radius: 12px;
+    width: 36px; height: 36px; border-radius: 11px;
     background: var(--accent); color: #fff;
     display: flex; align-items: center; justify-content: center;
-    font-size: 20px; font-weight: 800; flex-shrink: 0;
+    font-size: 19px; font-weight: 800; flex-shrink: 0;
   }
-  .brand-title { font-size: 18px; font-weight: 800; line-height: 1.1; }
-  .brand-sub { font-size: 11px; color: var(--muted); }
+  .brand-title { font-size: 17px; font-weight: 800; line-height: 1.1; }
+  .brand-sub { font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top-badges { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
   .pill {
-    font-size: 11px; font-weight: 700;
-    padding: 5px 10px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 700;
+    padding: 4px 8px; border-radius: 999px;
     background: var(--accent-soft); color: var(--accent);
     border: 1px solid var(--border);
     white-space: nowrap;
@@ -106,11 +112,23 @@
     margin-bottom: 14px;
   }
   #splash h1 { margin: 0; font-size: 26px; font-weight: 800; }
-  #splash p { margin: 6px 0 0; font-size: 13px; color: var(--muted); text-align: center; padding: 0 16px; }
+  #splash p { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); text-align: center; padding: 0 16px; }
+
+  /* Toast */
+  #toast {
+    position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%);
+    z-index: 120; background: #0f172a; color: #fff;
+    padding: 8px 14px; border-radius: 999px;
+    font-size: 12px; font-weight: 700;
+    max-width: calc(100% - 28px); text-align: center;
+    opacity: 0; pointer-events: none; transition: opacity .2s ease;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  }
+  #toast.show { opacity: 1; }
 
   /* Tabs */
-  .page { display: none; padding: 14px 14px 20px; }
-  .page.active { display: block; animation: fadeIn .2s ease; }
+  .page { display: none; padding: 13px 13px 20px; }
+  .page.active { display: block; animation: fadeIn var(--anim-ms) ease; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
   /* Clock & Date Card */
@@ -118,23 +136,23 @@
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 18px;
-    padding: 14px;
-    display: flex; align-items: center; gap: 14px;
+    padding: 13px;
+    display: flex; align-items: center; gap: 13px;
     box-shadow: var(--shadow);
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
-  .analog-wrap { width: 88px; height: 88px; flex-shrink: 0; }
+  .analog-wrap { width: 84px; height: 84px; flex-shrink: 0; }
   .clock-info { flex: 1; min-width: 0; }
-  .digital-time { font-size: 24px; font-weight: 800; letter-spacing: 0.3px; }
-  .date-en { font-size: 12px; color: var(--muted); margin-top: 2px; font-weight: 500; }
-  .date-hijri { font-size: 14px; font-weight: 700; color: var(--accent); margin-top: 4px; }
+  .digital-time { font-size: 23px; font-weight: 800; letter-spacing: 0.3px; }
+  .date-en { font-size: 11.5px; color: var(--muted); margin-top: 2px; font-weight: 500; }
+  .date-hijri { font-size: 13.5px; font-weight: 700; color: var(--accent); margin-top: 3px; }
 
-  /* Controls & Inputs */
+  /* Inputs & Cards */
   .search-box {
-    width: 100%; padding: 11px 14px;
+    width: 100%; padding: 11px 13px;
     border-radius: 12px; border: 1px solid var(--border);
     background: var(--bg-sub); color: var(--text);
-    font-size: 14px; outline: none; margin-bottom: 12px;
+    font-size: 14px; outline: none; margin-bottom: 11px;
   }
   .search-box:focus { border-color: var(--accent); background: var(--card); }
 
@@ -142,35 +160,46 @@
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 16px;
-    padding: 14px;
-    margin-bottom: 12px;
+    padding: 13px;
+    margin-bottom: 11px;
     box-shadow: var(--shadow);
   }
   .btn {
     border: none; border-radius: 12px;
-    padding: 10px 14px; font-size: 13px; font-weight: 700;
-    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 9px 13px; font-size: 13px; font-weight: 700;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     background: var(--accent); color: #fff;
     transition: transform .1s ease, opacity .15s ease;
   }
   .btn:active { transform: scale(0.97); }
-  .btn-outline {
-    background: var(--bg-sub); color: var(--text);
+  .btn-outline { background: var(--bg-sub); color: var(--text); border: 1px solid var(--border); }
+  .btn-danger { background: var(--red); color: #fff; }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-blue { background: var(--blue); color: #fff; }
+  .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 10px; }
+  .btn-lg { padding: 13px 16px; font-size: 15px; border-radius: 14px; width: 100%; }
+
+  /* Sub-tabs */
+  .seg-row {
+    display: grid; gap: 6px; margin-bottom: 11px;
+    background: var(--bg-sub); padding: 4px; border-radius: 12px;
     border: 1px solid var(--border);
   }
-  .btn-danger {
-    background: var(--red); color: #fff;
+  .seg-3 { grid-template-columns: repeat(3, 1fr); }
+  .seg-2 { grid-template-columns: repeat(2, 1fr); }
+  .seg-btn {
+    border: none; background: transparent; color: var(--muted);
+    padding: 8px 6px; border-radius: 9px;
+    font-size: 12px; font-weight: 800; cursor: pointer;
   }
-  .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 10px; }
-  .btn-lg { padding: 13px 18px; font-size: 15px; border-radius: 14px; width: 100%; }
+  .seg-btn.active { background: var(--card); color: var(--accent); box-shadow: 0 2px 6px rgba(15,23,42,0.08); }
 
-  /* Quran Surah List */
+  /* Surah / Para Grid */
   .surah-item {
-    display: flex; align-items: center; gap: 12px;
-    padding: 12px; border-radius: 14px;
+    display: flex; align-items: center; gap: 11px;
+    padding: 11px 12px; border-radius: 14px;
     background: var(--card); border: 1px solid var(--border);
-    margin-bottom: 9px; cursor: pointer;
-    transition: border-color .15s ease;
+    margin-bottom: 8px; cursor: pointer;
   }
   .surah-item:active { border-color: var(--accent); background: var(--accent-soft); }
   .surah-num {
@@ -180,60 +209,66 @@
     font-size: 14px; font-weight: 800; flex-shrink: 0;
   }
   .surah-meta { flex: 1; min-width: 0; }
-  .surah-en { font-size: 15px; font-weight: 700; }
+  .surah-en { font-size: 14.5px; font-weight: 700; }
   .surah-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
-  .surah-ar { font-size: 21px; color: var(--accent); font-weight: 700; }
+  .surah-ar { font-size: 20px; color: var(--accent); font-weight: 700; }
+
+  .para-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .para-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 13px; padding: 11px 10px; cursor: pointer;
+  }
+  .para-card:active { border-color: var(--accent); background: var(--accent-soft); }
+  .para-num { font-size: 11px; font-weight: 800; color: var(--accent); }
+  .para-name { font-size: 13px; font-weight: 700; margin-top: 2px; }
 
   /* Reader */
   .reader-head {
     display: flex; align-items: center; justify-content: space-between;
-    gap: 8px; margin-bottom: 12px;
-    padding: 10px 12px; border-radius: 14px;
+    gap: 8px; margin-bottom: 11px;
+    padding: 9px 11px; border-radius: 14px;
     background: var(--accent-soft); border: 1px solid var(--border);
   }
   .bismillah {
-    text-align: center; font-size: 26px; padding: 12px 8px;
-    margin-bottom: 12px; border-bottom: 1px dashed var(--border);
+    text-align: center; font-size: 25px; padding: 10px 6px;
+    margin-bottom: 11px; border-bottom: 1px dashed var(--border);
     color: var(--accent);
+  }
+  .mushaf-badge {
+    font-size: 10.5px; font-weight: 800; color: var(--accent);
+    margin-bottom: 6px;
   }
   .ayah-card {
     background: var(--card);
     border: 1.5px solid var(--border);
     border-radius: 16px;
-    padding: 14px;
-    margin-bottom: 12px;
-    transition: border-color .2s, background .2s;
+    padding: 13px;
+    margin-bottom: 11px;
+    transition: border-color var(--anim-ms), background var(--anim-ms);
   }
   .ayah-card.playing { border-color: var(--accent); background: var(--accent-soft); }
   .ayah-card.state-blue { border-color: var(--blue); background: rgba(37,99,235,0.08); }
   .ayah-card.state-green { border-color: var(--green); background: rgba(22,163,74,0.09); }
   .ayah-card.state-red { border-color: var(--red); background: rgba(220,38,38,0.09); }
-  .ayah-top {
-    display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
-  }
+  .ayah-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 9px; }
   .ayah-badge {
-    min-width: 30px; height: 30px; padding: 0 7px; border-radius: 999px;
+    min-width: 28px; height: 28px; padding: 0 7px; border-radius: 999px;
     background: var(--bg-sub); border: 1px solid var(--border);
-    color: var(--accent); font-size: 12px; font-weight: 800;
+    color: var(--accent); font-size: 11.5px; font-weight: 800;
     display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
-  .ayah-ar {
-    flex: 1; font-size: var(--ar-size); line-height: 2.15;
-    color: var(--text); word-spacing: 2px;
-  }
+  .ayah-ar { flex: 1; font-size: var(--ar-size); line-height: 2.15; color: var(--text); word-spacing: 2px; }
   .ayah-meaning {
-    margin-top: 10px; padding-top: 10px;
+    margin-top: 9px; padding-top: 9px;
     border-top: 1px solid var(--border);
     font-size: var(--meaning-size); color: var(--muted); line-height: 1.65;
   }
-  .ayah-actions {
-    margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-  }
+  .ayah-actions { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
   .recite-btn {
     border: 1px solid var(--border); border-radius: 10px;
-    padding: 7px 12px; font-size: 12px; font-weight: 700;
+    padding: 6px 10px; font-size: 11.5px; font-weight: 700;
     cursor: pointer; background: var(--bg-sub); color: var(--text);
-    display: inline-flex; align-items: center; gap: 5px;
+    display: inline-flex; align-items: center; gap: 4px;
   }
   .recite-btn.listening { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
   .recite-btn.blue { background: var(--blue); color: #fff; border-color: var(--blue); }
@@ -251,16 +286,22 @@
   body.dark .recite-feedback.green { color: #86efac; }
   body.dark .recite-feedback.red { color: #fca5a5; }
 
-  /* Test Section */
-  .score-strip {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
-    margin-top: 8px;
+  /* Dua Illustrated Card */
+  .dua-head { display: flex; align-items: center; gap: 11px; margin-bottom: 9px; }
+  .dua-pic {
+    width: 62px; height: 62px; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; border: 1px solid var(--border);
   }
+  .dua-pic svg { width: 42px; height: 42px; }
+
+  /* Test Section */
+  .score-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 8px; }
   .score-box {
     background: var(--bg-sub); border: 1px solid var(--border);
-    border-radius: 12px; padding: 8px 6px; text-align: center;
+    border-radius: 12px; padding: 8px 5px; text-align: center;
   }
-  .score-num { font-size: 19px; font-weight: 800; line-height: 1.1; }
+  .score-num { font-size: 18px; font-weight: 800; line-height: 1.1; }
   .score-lbl { font-size: 10px; font-weight: 700; color: var(--muted); margin-top: 2px; }
   .score-box.blue .score-num { color: var(--blue); }
   .score-box.green .score-num { color: var(--green); }
@@ -271,46 +312,33 @@
     border: 1px solid var(--border);
     border-left: 4px solid var(--accent);
     border-radius: 12px;
-    padding: 10px 12px;
-    font-size: 12px;
-    line-height: 1.55;
-    margin-bottom: 12px;
+    padding: 9px 11px;
+    font-size: 12px; line-height: 1.5; margin-bottom: 11px;
   }
   .test-prompt-ar {
-    font-size: calc(var(--ar-size) + 2px);
-    line-height: 2.2;
-    text-align: center;
-    padding: 14px 10px;
+    font-size: calc(var(--ar-size) + 1px);
+    line-height: 2.15; text-align: center;
+    padding: 13px 10px;
     background: var(--bg-sub);
     border: 1.5px dashed var(--border);
-    border-radius: 14px;
-    margin: 10px 0;
+    border-radius: 14px; margin: 10px 0;
   }
   .test-hidden-box {
-    text-align: center;
-    padding: 22px 14px;
-    background: var(--bg-sub);
-    border: 1.5px dashed var(--accent);
-    border-radius: 14px;
-    margin: 10px 0;
-    color: var(--muted);
-    font-size: 13px;
-    font-weight: 600;
+    text-align: center; padding: 20px 12px;
+    background: var(--bg-sub); border: 1.5px dashed var(--accent);
+    border-radius: 14px; margin: 10px 0;
+    color: var(--muted); font-size: 13px; font-weight: 600;
   }
-  .test-btn-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px;
-  }
-  .test-mic-main.listening {
-    background: #d97706 !important;
-    animation: pulseMic 1.2s infinite;
-  }
+  .test-btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .self-check-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+  .test-mic-main.listening { background: #d97706 !important; animation: pulseMic 1.2s infinite; }
   @keyframes pulseMic {
     0% { box-shadow: 0 0 0 0 rgba(217,119,6,0.45); }
     70% { box-shadow: 0 0 0 10px rgba(217,119,6,0); }
     100% { box-shadow: 0 0 0 0 rgba(217,119,6,0); }
   }
   .test-result {
-    margin-top: 12px; padding: 12px; border-radius: 14px;
+    margin-top: 11px; padding: 11px; border-radius: 14px;
     border: 1.5px solid var(--border); display: none;
   }
   .test-result.show { display: block; }
@@ -319,14 +347,10 @@
   .test-result.red { border-color: var(--red); background: rgba(220,38,38,0.09); }
   .word-diff {
     display: flex; flex-wrap: wrap; gap: 6px; direction: rtl;
-    justify-content: flex-start; margin-top: 10px; padding-top: 10px;
+    justify-content: flex-start; margin-top: 9px; padding-top: 9px;
     border-top: 1px solid var(--border);
   }
-  .wd {
-    padding: 3px 8px; border-radius: 8px;
-    font-family: 'Amiri', serif; font-size: 21px; font-weight: 700;
-    line-height: 1.6;
-  }
+  .wd { padding: 3px 8px; border-radius: 8px; font-family: 'Amiri', serif; font-size: 20px; font-weight: 700; line-height: 1.6; }
   .wd.ok { background: rgba(37,99,235,0.14); color: #1e40af; }
   .wd.warn { background: rgba(22,163,74,0.16); color: #166534; }
   .wd.miss { background: rgba(220,38,38,0.16); color: #991b1b; }
@@ -340,74 +364,93 @@
   /* Floating Center Saudi Qari Play Bar */
   #playerBar {
     position: fixed; left: 50%; transform: translateX(-50%);
-    bottom: 72px; z-index: 45;
-    width: calc(100% - 24px); max-width: 576px;
+    bottom: 70px; z-index: 45;
+    width: calc(100% - 20px); max-width: 580px;
     background: var(--card); border: 1px solid var(--border);
-    border-radius: 20px; padding: 8px 14px;
+    border-radius: 20px; padding: 8px 13px;
     display: none; align-items: center; justify-content: space-between; gap: 10px;
     box-shadow: 0 8px 26px rgba(15,23,42,0.18);
   }
   #playerBar.show { display: flex; }
   .player-center-btn {
-    width: 54px; height: 54px; border-radius: 50%;
+    width: 52px; height: 52px; border-radius: 50%;
     border: none; background: var(--accent); color: #fff;
-    font-size: 22px; font-weight: 800; cursor: pointer;
+    font-size: 21px; font-weight: 800; cursor: pointer;
     display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 6px 18px rgba(37,99,235,0.38); flex-shrink: 0;
+    box-shadow: 0 6px 18px rgba(37,99,235,0.36); flex-shrink: 0;
   }
   .player-side { flex: 1; min-width: 0; font-size: 12px; }
   .player-side strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .player-side span { color: var(--muted); font-size: 11px; }
 
   /* Tasbih */
-  .tasbih-wrap {
-    display: flex; flex-direction: column; align-items: center; text-align: center;
-    padding: 12px 6px;
-  }
+  .tasbih-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 10px 4px; }
   .tasbih-ring {
-    width: 220px; height: 220px; border-radius: 50%;
-    border: 12px solid var(--blue);
-    background: rgba(37,99,235,0.08);
+    width: 212px; height: 212px; border-radius: 50%;
+    border: 12px solid var(--blue); background: rgba(37,99,235,0.08);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    cursor: pointer; user-select: none; margin: 16px 0;
+    cursor: pointer; user-select: none; margin: 14px 0;
     transition: transform .08s ease, border-color .2s ease, background .2s ease;
     box-shadow: 0 10px 30px rgba(37,99,235,0.18);
   }
   .tasbih-ring:active { transform: scale(0.95); }
-  .tasbih-ring.state-blue { border-color: var(--blue); background: rgba(37,99,235,0.09); box-shadow: 0 10px 30px rgba(37,99,235,0.22); }
+  .tasbih-ring.state-blue { border-color: var(--blue); background: rgba(37,99,235,0.09); }
   .tasbih-ring.state-green { border-color: var(--green); background: rgba(22,163,74,0.12); box-shadow: 0 10px 30px rgba(22,163,74,0.28); }
   .tasbih-ring.state-red { border-color: var(--red); background: rgba(220,38,38,0.12); box-shadow: 0 10px 30px rgba(220,38,38,0.28); }
-  .tasbih-count { font-size: 56px; font-weight: 800; line-height: 1; color: var(--blue); }
+  .tasbih-count { font-size: 54px; font-weight: 800; line-height: 1; color: var(--blue); }
   .tasbih-ring.state-green .tasbih-count { color: var(--green); }
   .tasbih-ring.state-red .tasbih-count { color: var(--red); }
-  .tasbih-target { font-size: 13px; color: var(--muted); margin-top: 8px; font-weight: 700; }
-  .tasbih-status {
-    padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; margin-bottom: 10px;
-  }
+  .tasbih-target { font-size: 13px; color: var(--muted); margin-top: 7px; font-weight: 700; }
+  .tasbih-status { padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700; margin-bottom: 9px; }
   .tasbih-status.blue { background: rgba(37,99,235,0.12); color: var(--blue); }
   .tasbih-status.green { background: rgba(22,163,74,0.14); color: var(--green); }
   .tasbih-status.red { background: rgba(220,38,38,0.14); color: var(--red); }
 
-  /* Color Swatches */
-  .swatches { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
-  .swatch {
-    width: 34px; height: 34px; border-radius: 50%;
-    border: 3px solid transparent; cursor: pointer;
+  /* Naat List */
+  .naat-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px; border: 1px solid var(--border); border-radius: 13px;
+    background: var(--bg-sub); margin-bottom: 8px;
   }
+  .naat-item.playing { border-color: var(--accent); background: var(--accent-soft); }
+  .naat-title { flex: 1; min-width: 0; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Mood Selector (5 Photo Faces) */
+  .mood-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 9px; }
+  .mood-btn {
+    border: 2px solid var(--border); border-radius: 14px;
+    background: var(--bg-sub); padding: 8px 3px;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    cursor: pointer; transition: transform .12s ease, border-color .15s ease;
+  }
+  .mood-btn:active { transform: scale(0.94); }
+  .mood-btn.active { border-color: var(--accent); background: var(--accent-soft); transform: scale(1.04); }
+  .mood-btn svg { width: 34px; height: 34px; }
+  .mood-btn span { font-size: 9.5px; font-weight: 800; color: var(--text); text-align: center; line-height: 1.1; }
+
+  /* Color Swatches */
+  .swatches { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 8px; }
+  .swatch { width: 32px; height: 32px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; }
   .swatch.active { border-color: var(--text); transform: scale(1.1); }
 
   /* Names Grid */
-  .names-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .name-card {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 14px; padding: 12px 10px; text-align: center;
-  }
+  .names-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+  .name-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 11px 9px; text-align: center; }
   .name-num { font-size: 10px; font-weight: 800; color: var(--accent); }
-  .name-ar { font-size: 24px; line-height: 1.8; margin: 2px 0; color: var(--text); text-align: center; }
+  .name-ar { font-size: 23px; line-height: 1.8; margin: 2px 0; color: var(--text); text-align: center; }
   .name-tr { font-size: 13px; font-weight: 700; }
-  .name-mn { font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .name-mn { font-size: 11px; color: var(--muted); margin-top: 2px; margin-bottom: 7px; }
 
-  /* Bottom Navigation — 7 Tabs */
+  /* Sliders */
+  .slider-block { padding: 11px 0; border-bottom: 1px solid var(--border); }
+  .slider-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .slider-val {
+    font-size: 12px; font-weight: 800; color: var(--accent);
+    background: var(--accent-soft); padding: 2px 8px; border-radius: 999px;
+  }
+  input[type="range"] { width: 100%; accent-color: var(--accent); height: 6px; cursor: pointer; }
+
+  /* Bottom Navigation — 7 Equal Tabs */
   nav.bottom-nav {
     position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
     width: 100%; max-width: 600px; height: 64px;
@@ -424,48 +467,44 @@
   nav.bottom-nav button .ico { font-size: 18px; line-height: 1; }
   nav.bottom-nav button.active { color: var(--accent); }
 
-  .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .setting-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 12px 0; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 11px 0; border-bottom: 1px solid var(--border);
   }
   .setting-row:last-child { border-bottom: none; }
   select, input[type="number"] {
     padding: 8px 10px; border-radius: 10px;
     border: 1px solid var(--border); background: var(--bg-sub);
-    color: var(--text); font-size: 13px; font-weight: 600;
-    max-width: 100%;
+    color: var(--text); font-size: 13px; font-weight: 600; max-width: 100%;
   }
-  .picker-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0;
-  }
+  .picker-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 9px 0; }
   .picker-grid select { width: 100%; }
-  .progress-bar {
-    width: 100%; height: 10px; border-radius: 999px;
-    background: var(--bg-sub); overflow: hidden; margin-top: 8px;
-  }
+  .progress-bar { width: 100%; height: 9px; border-radius: 999px; background: var(--bg-sub); overflow: hidden; margin-top: 8px; }
   .progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width .2s ease; }
-  .chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+  .chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 7px 0; }
   .chip {
-    padding: 6px 11px; border-radius: 999px;
+    padding: 6px 10px; border-radius: 999px;
     border: 1px solid var(--border); background: var(--bg-sub);
     color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer;
   }
   .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
   .note {
-    font-size: 12px; color: var(--muted); line-height: 1.5;
-    padding: 9px 12px; border-radius: 12px; background: var(--bg-sub); margin-top: 8px;
+    font-size: 11.5px; color: var(--muted); line-height: 1.5;
+    padding: 9px 11px; border-radius: 12px; background: var(--bg-sub); margin-top: 8px;
   }
-  .loading-box { text-align: center; padding: 28px 14px; color: var(--muted); font-weight: 600; }
+  .loading-box { text-align: center; padding: 26px 12px; color: var(--muted); font-weight: 600; }
 </style>
 </head>
-<body>
+<body class="fps-mid">
 
 <div id="splash">
   <div class="splash-badge">۞</div>
   <h1>Al-Taqwa</h1>
-  <p>Quran • Dua • Test • Tasbih • 99 Names • 6 Kalimas</p>
+  <p>Quran (30 Para • 604 Pages) • Dua • Test • Tasbih • Naat • Kalima</p>
 </div>
+
+<div id="toast"></div>
 
 <div class="app-shell">
   <header class="topbar">
@@ -473,17 +512,20 @@
       <div class="brand-icon">۞</div>
       <div>
         <div class="brand-title">Al-Taqwa</div>
-        <div class="brand-sub" id="topSub">Quran, Dua, Test &amp; Zikr</div>
+        <div class="brand-sub">Quran • Dua • Test • Sound</div>
       </div>
     </div>
-    <span class="pill" id="meaningBadge">Meaning: EN</span>
+    <div class="top-badges">
+      <span class="pill" id="fpsTopBadge">~60 FPS</span>
+      <span class="pill" id="meaningBadge">EN</span>
+    </div>
   </header>
 
   <!-- 1. QURAN TAB -->
   <section id="tab-quran" class="page active">
     <div class="clock-card">
       <div class="analog-wrap">
-        <svg viewBox="0 0 120 120" width="88" height="88" aria-label="Clock">
+        <svg viewBox="0 0 120 120" width="84" height="84" aria-label="Clock">
           <circle cx="60" cy="60" r="56" fill="#ffffff" stroke="var(--border)" stroke-width="4"/>
           <circle cx="60" cy="60" r="50" fill="#ffffff" stroke="var(--accent)" stroke-width="1" stroke-dasharray="2 8"/>
           <text x="60" y="21" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">12</text>
@@ -503,32 +545,73 @@
       </div>
     </div>
 
-    <div id="surahListView">
+    <div id="quranBrowseView">
+      <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;">
+        <button class="chip" id="quickNamesBtn">ﷺ 99 Names</button>
+        <button class="chip" id="quickKalimaBtn">☝️ 6 Kalimas</button>
+        <button class="chip" id="quickNaatBtn">🎵 Naat</button>
+        <button class="chip" id="quickVolBtn">🔊 Sound / FPS</button>
+      </div>
+
       <div id="continueBox" class="card" style="display:none;background:var(--accent-soft);">
         <div class="row-between">
           <div>
-            <div style="font-size:11px;font-weight:700;color:var(--accent);">CONTINUE READING</div>
-            <div id="continueLabel" style="font-size:15px;font-weight:800;"></div>
+            <div style="font-size:10.5px;font-weight:800;color:var(--accent);">CONTINUE READING</div>
+            <div id="continueLabel" style="font-size:14.5px;font-weight:800;"></div>
           </div>
           <button class="btn btn-sm" id="continueBtn">Open →</button>
         </div>
       </div>
 
-      <input type="text" id="surahSearch" class="search-box" placeholder="Search Surah (1–114, e.g. Yasin, Kahf, Fatiha...)">
-      <div id="surahList" class="loading-box">Loading all 114 Surahs...</div>
+      <div class="seg-row seg-3">
+        <button class="seg-btn active" data-qmode="surah">Surah (114)</button>
+        <button class="seg-btn" data-qmode="para">Para (30)</button>
+        <button class="seg-btn" data-qmode="page">Page (604)</button>
+      </div>
+
+      <!-- Surah Mode -->
+      <div id="qModeSurah">
+        <input type="text" id="surahSearch" class="search-box" placeholder="Search English / Hindi (यासीन) / Urdu (یاسین) / Number...">
+        <div id="surahList" class="loading-box">Loading all 114 Surahs...</div>
+      </div>
+
+      <!-- Para / Juz 1-30 Mode -->
+      <div id="qModePara" style="display:none;">
+        <div class="para-grid" id="paraGrid"></div>
+      </div>
+
+      <!-- Mushaf Page 1-604 Mode -->
+      <div id="qModePage" style="display:none;">
+        <div class="card">
+          <div style="font-size:13px;font-weight:800;margin-bottom:6px;">📖 Quran Panna Kholo (Page 1–604)</div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input type="number" id="pageJumpInput" min="1" max="604" value="1" style="flex:1;" aria-label="Page number 1 to 604">
+            <button class="btn btn-sm" id="pageJumpBtn">Open Panna →</button>
+          </div>
+          <div class="chip-row" style="margin-top:10px;">
+            <button class="chip" data-page="1">Page 1 (Fatiha)</button>
+            <button class="chip" data-page="2">Page 2 (Baqarah)</button>
+            <button class="chip" data-page="293">Page 293 (Kahf)</button>
+            <button class="chip" data-page="440">Page 440 (Yasin)</button>
+            <button class="chip" data-page="562">Page 562 (Mulk)</button>
+            <button class="chip" data-page="604">Page 604 (Nas)</button>
+          </div>
+        </div>
+      </div>
+
       <div class="note">
-        Quran ke <strong>114 Surahs</strong> public API se aate hain (Arabic upar fixed hai). Offline padhne ke liye <strong>Settings → Save All 114 Surahs Offline</strong> daba do.
+        Quran ke <strong>114 Surahs, 30 Paras, aur 604 Pages</strong> public API se aate hain (Arabic upar fixed rahega). Offline padhne ke liye <strong>Settings → Save All 114 Surahs Offline</strong> daba do.
       </div>
     </div>
 
     <div id="readerView" style="display:none;">
       <div class="reader-head">
-        <button class="btn btn-outline btn-sm" id="backToListBtn">← Surahs</button>
+        <button class="btn btn-outline btn-sm" id="backToListBtn">← Back</button>
         <div style="text-align:center;flex:1;min-width:0;">
-          <div id="readerTitleEn" style="font-size:14px;font-weight:800;"></div>
+          <div id="readerTitleEn" style="font-size:13.5px;font-weight:800;"></div>
           <div id="readerMeta" style="font-size:11px;color:var(--muted);"></div>
         </div>
-        <div id="readerTitleAr" class="ar" style="font-size:20px;color:var(--accent);"></div>
+        <div id="readerTitleAr" class="ar" style="font-size:19px;color:var(--accent);"></div>
       </div>
 
       <div id="bismillahBox" class="bismillah ar" style="display:none;text-align:center;">
@@ -538,36 +621,39 @@
       <div id="ayahContainer"></div>
 
       <div class="card" style="text-align:center;">
-        <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Surah Recitation Practice &amp; Navigation</div>
+        <div id="readerNavHint" style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">Navigation</div>
         <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-          <button class="btn btn-outline btn-sm" id="prevSurahBtn">← Prev Surah</button>
-          <button class="btn btn-sm" id="reciteFirstBtn">🎤 Speak Ayah Check</button>
-          <button class="btn btn-outline btn-sm" id="nextSurahBtn">Next Surah →</button>
+          <button class="btn btn-outline btn-sm" id="prevReaderBtn">← Pichla</button>
+          <button class="btn btn-sm" id="reciteFirstBtn">🎤 Speak Ayah 1</button>
+          <button class="btn btn-outline btn-sm" id="nextReaderBtn">Agla →</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. DUA TAB -->
+  <!-- 2. DUA TAB (Illustrated Pictures + Speaker + Mic) -->
   <section id="tab-dua" class="page">
-    <h2 style="margin:4px 0 10px;font-size:20px;">Daily Masnoon Duas</h2>
-    <input type="text" id="duaSearch" class="search-box" placeholder="Search dua (e.g. Khana, Sone, Safar, Parents...)">
+    <div class="row-between" style="margin:2px 0 8px;">
+      <h2 style="margin:0;font-size:19px;">🤲 Daily Duas (Photo + Sound)</h2>
+      <button class="btn btn-outline btn-sm" id="duaStopBtn">🔇 Stop</button>
+    </div>
+    <input type="text" id="duaSearch" class="search-box" placeholder="Search dua (Khana, Sone, Safar, Parents, Shifa...)">
     <div id="duaList"></div>
   </section>
 
-  <!-- 3. TEST TAB (NEW — Speaking & Memorization Test) -->
+  <!-- 3. TEST TAB (FIXED SpeechRecognition + Self-Check + Sound) -->
   <section id="tab-test" class="page">
-    <div class="row-between" style="margin:4px 0 10px;">
-      <h2 style="margin:0;font-size:20px;">🎙 Bolne Ka Test</h2>
+    <div class="row-between" style="margin:2px 0 9px;">
+      <h2 style="margin:0;font-size:19px;">🎙 Bolne Ka Test</h2>
       <button class="btn btn-outline btn-sm" id="testResetScoreBtn">Reset Score</button>
     </div>
 
-    <div class="card" style="padding:12px;">
+    <div class="card" style="padding:11px;">
       <div class="row-between">
-        <span style="font-size:12px;font-weight:800;color:var(--accent);">TEST SCORE</span>
-        <button class="btn btn-outline btn-sm" id="micCheckBtn">🎙 Mic Test</button>
+        <span style="font-size:11.5px;font-weight:800;color:var(--accent);">TEST SCORE</span>
+        <button class="btn btn-outline btn-sm" id="micCheckBtn">🎙 Mic Check</button>
       </div>
-      <div id="micCheckStatus" style="font-size:11px;color:var(--muted);margin-top:4px;display:none;"></div>
+      <div id="micCheckStatus" style="font-size:11.5px;color:var(--muted);margin-top:6px;display:none;line-height:1.45;"></div>
       <div class="score-strip">
         <div class="score-box"><div class="score-num" id="testScoreTotal">0</div><div class="score-lbl">Total</div></div>
         <div class="score-box blue"><div class="score-num" id="testScoreBlue">0</div><div class="score-lbl">🔵 Sahi</div></div>
@@ -577,40 +663,39 @@
     </div>
 
     <div class="test-tip-box">
-      <strong>💡 Test Tip:</strong> Shant jagah par saaf aur thoda tez bolo. Neeche jo aayat / kalima / dua dikh rahi hai, use <strong>“Test Start / Bol Kar Sunao”</strong> daba kar Arabic mein padho.
-      <br>🔵 <strong>Blue (≥82%)</strong> = Bahut Sahi • 🟢 <strong>Green (50–81%)</strong> = Theek • 🔴 <strong>Red (&lt;50%)</strong> = Dobara koshish karo.
+      <strong>✅ Fixed Mic Mode:</strong> Ab single-line clear capture chalta hai aur error aane par auto-retry karta hai. Bolte hi ruk jaoge to result dikh jayega.
+      <br>Agar phone par mic offline ho, to <strong>🔊 Suno</strong> daba kar padho aur neeche <strong>Self-Check</strong> buttons se score save kar lo!
     </div>
 
-    <div class="card" style="padding:12px;">
-      <div style="font-size:11px;font-weight:800;color:var(--muted);margin-bottom:4px;">TEST CATEGORY CHUNO</div>
+    <div class="card" style="padding:11px;">
+      <div style="font-size:10.5px;font-weight:800;color:var(--muted);margin-bottom:3px;">CATEGORY</div>
       <div class="chip-row" id="testCatChips">
-        <button class="chip active" data-cat="quran">📖 Quran Surah</button>
+        <button class="chip active" data-cat="quran">📖 Quran</button>
         <button class="chip" data-cat="kalima">☝️ 6 Kalimas</button>
-        <button class="chip" data-cat="dua">🤲 Daily Duas</button>
+        <button class="chip" data-cat="dua">🤲 Duas</button>
+        <button class="chip" data-cat="names">ﷺ Names</button>
       </div>
 
-      <div style="font-size:11px;font-weight:800;color:var(--muted);margin-top:8px;">MODE</div>
+      <div style="font-size:10.5px;font-weight:800;color:var(--muted);margin-top:6px;">MODE</div>
       <div class="chip-row">
         <button class="chip active" id="testModeReadBtn">👀 Dekh Kar Bolo</button>
         <button class="chip" id="testModeMemBtn">🧠 Bina Dekhe Bolo</button>
       </div>
 
-      <div id="testPickerBox">
-        <div class="picker-grid">
-          <select id="testSurahSelect" aria-label="Select Surah"></select>
-          <select id="testItemSelect" aria-label="Select Ayah or Item"></select>
-        </div>
-        <button class="btn btn-outline btn-sm" id="testRandomBtn" style="width:100%;">🎲 Random Sawal Lao</button>
+      <div class="picker-grid">
+        <select id="testSurahSelect" aria-label="Select Surah"></select>
+        <select id="testItemSelect" aria-label="Select Item"></select>
       </div>
+      <button class="btn btn-outline btn-sm" id="testRandomBtn" style="width:100%;">🎲 Random Sawal Lao</button>
     </div>
 
     <div class="card" id="testCard">
       <div class="row-between">
         <div>
           <div style="font-size:11px;font-weight:800;color:var(--accent);" id="testPromptLabel">SURAH 1 • AYAH 1</div>
-          <div style="font-size:14px;font-weight:800;margin-top:2px;" id="testPromptSub">Al-Fatiha</div>
+          <div style="font-size:14px;font-weight:800;margin-top:2px;" id="testPromptSub">Al-Fatihah</div>
         </div>
-        <button class="btn btn-outline btn-sm" id="testListenBtn">▶ Suno (Qari)</button>
+        <button class="btn btn-outline btn-sm" id="testListenBtn">🔊 Suno</button>
       </div>
 
       <div id="testArabicWrap">
@@ -618,25 +703,34 @@
       </div>
 
       <div id="testHiddenBox" class="test-hidden-box" style="display:none;">
-        🙈 Arabic abhi chhupa hua hai — yaad se bolne ki koshish karo!
-        <div style="margin-top:8px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
+        🙈 Arabic chhupa hua hai — yaad se bol kar dekho!
+        <div style="margin-top:8px;">
           <button class="btn btn-outline btn-sm" id="testShowHintBtn">👀 Hint Dikhao</button>
         </div>
       </div>
 
       <div id="testHintRow" style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0;">
-        <button class="chip" id="testShowTrBtn">Toggle Transliteration</button>
+        <button class="chip" id="testShowTrBtn">Transliteration</button>
       </div>
       <div id="testTrText" style="font-size:12px;color:var(--muted);font-style:italic;margin:4px 0;display:none;"></div>
 
-      <div id="testMeaningWrap" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:13px;color:var(--muted);">
+      <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:13px;color:var(--muted);">
         <div style="font-size:10px;font-weight:800;color:var(--accent);margin-bottom:2px;">MEANING</div>
         <div id="testMeaningText"></div>
       </div>
 
-      <div style="margin-top:14px;">
+      <div style="margin-top:13px;">
         <button class="btn btn-lg test-mic-main" id="testSpeakBtn">🎤 Test Start — Bol Kar Sunao</button>
-        <button class="btn btn-danger btn-lg" id="testStopMicBtn" style="display:none;margin-top:8px;">⏹ Ruk Jao (Check Karo)</button>
+        <button class="btn btn-danger btn-lg" id="testStopMicBtn" style="display:none;margin-top:7px;">⏹ Band Karo</button>
+      </div>
+
+      <div style="font-size:10.5px;color:var(--muted);font-weight:700;text-align:center;margin-top:10px;">
+        No-Mic Self Check (Agar mic busy/offline ho):
+      </div>
+      <div class="self-check-grid">
+        <button class="btn btn-blue btn-sm" data-self="blue">🔵 Sahi</button>
+        <button class="btn btn-green btn-sm" data-self="green">🟢 Theek</button>
+        <button class="btn btn-danger btn-sm" data-self="red">🔴 Dobara</button>
       </div>
 
       <div class="test-btn-grid">
@@ -644,31 +738,28 @@
         <button class="btn btn-sm" id="testNextBtn">Agla Sawal →</button>
       </div>
 
-      <div id="testQariNote" style="font-size:11px;color:var(--muted);margin-top:8px;text-align:center;"></div>
+      <div id="testQariNote" style="font-size:11.5px;color:var(--muted);margin-top:8px;text-align:center;"></div>
 
       <div id="testResultBox" class="test-result">
         <div class="row-between">
-          <strong id="testResultBadge" style="font-size:14px;">Result</strong>
+          <strong id="testResultBadge" style="font-size:13.5px;">Result</strong>
           <strong id="testResultScore" style="font-size:16px;">0%</strong>
         </div>
         <div id="testHeardText" style="font-size:12px;color:var(--muted);margin-top:6px;line-height:1.45;"></div>
         <div id="testWordDiff" class="word-diff"></div>
       </div>
     </div>
-
-    <div class="note">
-      <strong>Note:</strong> Speech-to-text Android Chrome mein internet aur Mic permission par kaam karta hai. Yeh practice aur yaad check karne ke liye ek helpful estimate hai — asli Tajweed check ke liye Hafiz ya teacher se sunwaiye.
-    </div>
   </section>
 
   <!-- 4. TASBIH TAB -->
   <section id="tab-tasbih" class="page">
     <div class="card tasbih-wrap">
-      <h2 style="margin:0 0 6px;font-size:20px;">Digital Tasbih</h2>
-      <div id="tasbihStatus" class="tasbih-status blue">🔵 Counting — Target se kam (Blue)</div>
-
+      <div class="row-between" style="width:100%;">
+        <h2 style="margin:0;font-size:19px;">📿 Digital Tasbih</h2>
+        <button class="btn btn-outline btn-sm" id="tasbihSpeakBtn">🔊 Suno</button>
+      </div>
+      <div id="tasbihStatus" class="tasbih-status blue" style="margin-top:8px;">🔵 Counting — Target se kam</div>
       <div class="chip-row" style="justify-content:center;" id="zikrPresets"></div>
-
       <div id="tasbihZikrAr" class="ar" style="font-size:26px;text-align:center;color:var(--text);">سُبْحَانَ اللّٰهِ</div>
       <div id="tasbihZikrEn" style="font-size:13px;color:var(--muted);font-weight:600;">SubhanAllah</div>
 
@@ -682,8 +773,8 @@
         <button class="btn btn-outline btn-sm" id="tasbihResetBtn">Reset (0)</button>
       </div>
 
-      <div style="margin-top:14px;width:100%;">
-        <div style="font-size:12px;color:var(--muted);font-weight:700;">Set Target (Default: 85)</div>
+      <div style="margin-top:13px;width:100%;">
+        <div style="font-size:11.5px;color:var(--muted);font-weight:700;">Set Target (Default: 85)</div>
         <div class="chip-row" style="justify-content:center;">
           <button class="chip" data-target="33">33</button>
           <button class="chip active" data-target="85">85</button>
@@ -692,38 +783,148 @@
           <input type="number" id="customTarget" min="1" max="10000" value="85" style="width:74px;text-align:center;" aria-label="Custom target">
         </div>
         <div class="note">
-          <strong>Color Rule:</strong> Target (85) se kam = <strong>Blue</strong> • Target poora = <strong>Green</strong> • Target se aage = <strong>Red</strong>.
+          <strong>Color + Sound Rule:</strong> &lt;85 = <strong>Blue</strong> (soft tick) • 85 = <strong>Green</strong> (chime) • &gt;85 = <strong>Red</strong> (alert beep). Volume <strong>Settings → Sound Volume</strong> se badlo.
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 5. RASOOL ALLAH NAMES TAB -->
-  <section id="tab-names" class="page">
-    <div class="card" style="background:var(--accent-soft);text-align:center;">
-      <div style="font-size:12px;font-weight:800;color:var(--accent);">ASMA-UN-NABI ﷺ</div>
-      <div style="font-size:20px;font-weight:800;margin:4px 0;">99 Widely Known Names</div>
-      <div style="font-size:12px;color:var(--muted);">
-        Alag-alag classical kitabon mein naamon ki ginti alag milti hai (99 ya usse zyada); yeh sabse mashhoor 99 naamon ki list hai.
+  <!-- 5. NAAT & MUSIC PLAYER TAB -->
+  <section id="tab-naat" class="page">
+    <h2 style="margin:2px 0 9px;font-size:19px;">🎵 Naat &amp; Audio Library</h2>
+
+    <div class="card">
+      <div class="row-between">
+        <div>
+          <div style="font-size:13.5px;font-weight:800;">✨ Built-in Peaceful Ambient Chime</div>
+          <div style="font-size:11px;color:var(--muted);">Bina download kiye — Music Volume check karne ke liye</div>
+        </div>
+        <button class="btn btn-sm" id="ambientToggleBtn">▶ Play</button>
+      </div>
+      <div class="slider-block" style="border-bottom:none;padding-bottom:2px;margin-top:6px;">
+        <div class="slider-head">
+          <span style="font-size:12px;font-weight:700;">🎵 Music / Naat Volume</span>
+          <span class="slider-val" id="naatVolBadge">70%</span>
+        </div>
+        <input type="range" id="naatVolSlider" min="0" max="100" value="70">
       </div>
     </div>
-    <input type="text" id="nameSearch" class="search-box" placeholder="Search name (e.g. Muhammad, Ahmad, Amin...)">
-    <div id="namesGrid" class="names-grid"></div>
+
+    <div class="card">
+      <div class="row-between" style="margin-bottom:8px;">
+        <div>
+          <div style="font-size:14px;font-weight:800;">Apni Naat Add Karo (<span id="naatCountLabel">0</span> / 50)</div>
+          <div style="font-size:11px;color:var(--muted);">Phone mein save MP3 / M4A / WAV chuno — offline bhi bajega</div>
+        </div>
+      </div>
+      <input type="file" id="naatFileInput" accept="audio/*" multiple style="display:none;">
+      <button class="btn btn-lg" id="addNaatBtn">➕ Phone Se Naat / Audio Add Karo</button>
+
+      <div id="naatNowPlaying" class="note" style="display:none;margin-top:10px;background:var(--accent-soft);color:var(--text);">
+        <strong id="naatNowTitle">Playing...</strong>
+        <div style="display:flex;gap:8px;margin-top:8px;justify-content:center;">
+          <button class="btn btn-outline btn-sm" id="naatPrevBtn">⏮ Prev</button>
+          <button class="btn btn-sm" id="naatPlayPauseBtn">⏸ Pause</button>
+          <button class="btn btn-outline btn-sm" id="naatNextBtn">Next ⏭</button>
+        </div>
+      </div>
+
+      <div id="naatList" style="margin-top:10px;"></div>
+    </div>
+    <div class="note">
+      Copyright ki wajah se 50 singers ke MP3 gaane public GitHub website par seedhe nahi daal sakte. Is library mein tum apni pasand ki <strong>50 tak Naat / Azan files</strong> phone storage se add kar sakte ho.
+    </div>
   </section>
 
-  <!-- 6. 6 KALIMAS TAB -->
+  <!-- 6. KALIMA & 99 NAMES TAB -->
   <section id="tab-kalima" class="page">
-    <h2 style="margin:4px 0 10px;font-size:20px;">6 Kalimas (Chhe Kalma)</h2>
-    <div id="kalimaList"></div>
+    <div class="seg-row seg-2">
+      <button class="seg-btn active" id="subKalimaBtn">☝️ 6 Kalimas</button>
+      <button class="seg-btn" id="subNamesBtn">ﷺ 99 Names</button>
+    </div>
+
+    <div id="kalimaSubView">
+      <div class="row-between" style="margin-bottom:8px;">
+        <h2 style="margin:0;font-size:19px;">6 Kalimas (Sound + Mic)</h2>
+        <button class="btn btn-outline btn-sm" id="kalimaStopBtn">🔇 Stop</button>
+      </div>
+      <div id="kalimaList"></div>
+    </div>
+
+    <div id="namesSubView" style="display:none;">
+      <div class="card" style="background:var(--accent-soft);text-align:center;">
+        <div style="font-size:11.5px;font-weight:800;color:var(--accent);">ASMA-UN-NABI ﷺ</div>
+        <div style="font-size:19px;font-weight:800;margin:3px 0;">99 Widely Known Names</div>
+        <div style="font-size:11.5px;color:var(--muted);">
+          Classical kitabon mein ginti alag-alag milti hai (99 ya usse zyada); har naam ke neeche 🔊 Suno button hai.
+        </div>
+      </div>
+      <input type="text" id="nameSearch" class="search-box" placeholder="Search name (Muhammad, Ahmad, Amin...)">
+      <div id="namesGrid" class="names-grid"></div>
+    </div>
   </section>
 
-  <!-- 7. SETTINGS TAB -->
+  <!-- 7. SETTINGS TAB (FPS, Music Volume, Sound Volume, 5 Moods) -->
   <section id="tab-settings" class="page">
-    <h2 style="margin:4px 0 10px;font-size:20px;">Settings</h2>
+    <h2 style="margin:2px 0 9px;font-size:19px;">⚙️ Settings &amp; Controls</h2>
+
+    <!-- FPS, Music & Sound Sliders -->
+    <div class="card">
+      <div style="font-size:13px;font-weight:800;color:var(--accent);margin-bottom:4px;">🎛 FPS, MUSIC &amp; SOUND</div>
+
+      <div class="slider-block">
+        <div class="slider-head">
+          <div>
+            <div style="font-weight:700;font-size:13.5px;">⚡ FPS / Animation Quality</div>
+            <div style="font-size:11px;color:var(--muted);" id="fpsDesc">Smooth (60 FPS target) • Live: ~60 FPS</div>
+          </div>
+          <span class="slider-val" id="fpsValBadge">60 FPS</span>
+        </div>
+        <input type="range" id="setFps" min="30" max="120" step="30" value="60">
+        <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:2px;">
+          <span>30 (Saver)</span><span>60 (Normal)</span><span>90 (High)</span><span>120 (Ultra)</span>
+        </div>
+      </div>
+
+      <div class="slider-block">
+        <div class="slider-head">
+          <div>
+            <div style="font-weight:700;font-size:13.5px;">🎵 Music / Naat Volume</div>
+            <div style="font-size:11px;color:var(--muted);">Naat player aur ambient tone ki aawaz</div>
+          </div>
+          <span class="slider-val" id="musicVolVal">70%</span>
+        </div>
+        <input type="range" id="setMusicVol" min="0" max="100" value="70">
+      </div>
+
+      <div class="slider-block">
+        <div class="slider-head">
+          <div>
+            <div style="font-weight:700;font-size:13.5px;">🔊 Sound / Speaker Volume</div>
+            <div style="font-size:11px;color:var(--muted);">Qari audio, Suno button &amp; Tasbih click</div>
+          </div>
+          <span class="slider-val" id="soundVolVal">90%</span>
+        </div>
+        <input type="range" id="setSoundVol" min="0" max="100" value="90">
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <button class="btn btn-outline btn-sm" id="testSoundBtn">🔔 Test Sound</button>
+          <button class="btn btn-outline btn-sm" id="toggleSfxBtn">SFX: ON</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 Mood Photo Buttons -->
+    <div class="card">
+      <div style="font-weight:800;font-size:13.5px;">Aaj Kaisa Mehsoos Ho Raha Hai? (5 Moods)</div>
+      <div class="mood-grid" id="moodGrid"></div>
+      <div id="moodMsg" class="note" style="margin-top:9px;text-align:center;font-weight:600;"></div>
+    </div>
+
+    <!-- Language, Qari, Theme, Cache -->
     <div class="card">
       <div class="setting-row">
         <div>
-          <div style="font-weight:700;font-size:14px;">Meaning Language (Neeche wala)</div>
+          <div style="font-weight:700;font-size:13.5px;">Meaning Language (Neeche wala)</div>
           <div style="font-size:11px;color:var(--muted);">Upar wala Quran hamesha Arabic rahega</div>
         </div>
         <select id="setLang">
@@ -736,8 +937,8 @@
 
       <div class="setting-row">
         <div>
-          <div style="font-weight:700;font-size:14px;">Qari / Hafiz (Saudi Audio)</div>
-          <div style="font-size:11px;color:var(--muted);">Center Play &amp; Test audio ki aawaz</div>
+          <div style="font-weight:700;font-size:13.5px;">Qari / Hafiz (Saudi Audio)</div>
+          <div style="font-size:11px;color:var(--muted);">Quran Play button ki aawaz</div>
         </div>
         <select id="setQari">
           <option value="ar.abdurrahmaansudais">Abdurrahman As-Sudais (Saudi)</option>
@@ -750,7 +951,7 @@
 
       <div class="setting-row">
         <div>
-          <div style="font-weight:700;font-size:14px;">Dark Mode</div>
+          <div style="font-weight:700;font-size:13.5px;">Dark Mode</div>
           <div style="font-size:11px;color:var(--muted);">Off = crisp white theme</div>
         </div>
         <button class="btn btn-outline btn-sm" id="toggleDarkBtn">Off (White)</button>
@@ -758,7 +959,7 @@
 
       <div class="setting-row">
         <div>
-          <div style="font-weight:700;font-size:14px;">Clock Format</div>
+          <div style="font-weight:700;font-size:13.5px;">Clock Format</div>
           <div style="font-size:11px;color:var(--muted);">12-hour AM/PM ya 24-hour</div>
         </div>
         <button class="btn btn-outline btn-sm" id="toggle24Btn">12-Hour</button>
@@ -766,24 +967,23 @@
 
       <div class="setting-row">
         <div>
-          <div style="font-weight:700;font-size:14px;">Arabic Text Size</div>
-          <div style="font-size:11px;color:var(--muted);" id="arSizeVal">28px</div>
+          <div style="font-weight:700;font-size:13.5px;">Arabic Text Size</div>
+          <div style="font-size:11px;color:var(--muted);" id="arSizeVal">27px</div>
         </div>
-        <input type="range" id="setArSize" min="20" max="42" value="28">
+        <input type="range" id="setArSize" min="20" max="40" value="27" style="max-width:140px;">
       </div>
 
-      <div style="padding:12px 0;border-bottom:1px solid var(--border);">
-        <div style="font-weight:700;font-size:14px;">App Theme Color</div>
-        <div style="font-size:11px;color:var(--muted);">Apni pasand ka colour chuno</div>
+      <div style="padding:11px 0;border-bottom:1px solid var(--border);">
+        <div style="font-weight:700;font-size:13.5px;">App Theme Color</div>
         <div class="swatches" id="colorSwatches"></div>
       </div>
 
-      <div style="padding:12px 0 4px;">
-        <div style="font-weight:700;font-size:14px;">Offline Quran Download (114 Surahs)</div>
+      <div style="padding:11px 0 3px;">
+        <div style="font-weight:700;font-size:13.5px;">Offline Quran Download (114 Surahs)</div>
         <div style="font-size:11px;color:var(--muted);">Chuni hui meaning language ke saath phone mein save karo</div>
-        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+        <div style="display:flex;gap:8px;margin-top:9px;flex-wrap:wrap;">
           <button class="btn btn-sm" id="dlAllBtn">⬇ Save All 114 Surahs Offline</button>
-          <button class="btn btn-outline btn-sm" id="clearCacheBtn">Clear Offline Cache</button>
+          <button class="btn btn-outline btn-sm" id="clearCacheBtn">Clear Cache</button>
         </div>
         <div class="progress-bar"><div class="progress-fill" id="dlProgressFill"></div></div>
         <div id="dlStatus" style="font-size:12px;color:var(--muted);margin-top:6px;"></div>
@@ -809,23 +1009,34 @@
   <button data-tab="dua"><span class="ico">🤲</span>Dua</button>
   <button data-tab="test"><span class="ico">🎙</span>Test</button>
   <button data-tab="tasbih"><span class="ico">📿</span>Tasbih</button>
-  <button data-tab="names"><span class="ico">ﷺ</span>Names</button>
+  <button data-tab="naat"><span class="ico">🎵</span>Naat</button>
   <button data-tab="kalima"><span class="ico">☝️</span>Kalima</button>
-  <button data-tab="settings"><span class="ico">⚙️</span>Settings</button>
+  <button data-tab="settings"><span class="ico">⚙️</span>Set</button>
 </nav>
 
 <audio id="qariAudio" preload="none"></audio>
+<audio id="naatAudio" preload="none"></audio>
 
 <script>
 (() => {
   'use strict';
 
-  /* ---------- Safe Storage ---------- */
   const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } };
   const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const $ = (id) => document.getElementById(id);
 
-  /* ---------- IndexedDB for Offline Quran ---------- */
-  const DB_NAME = 'AlTaqwaQuranDB_v1';
+  let toastTimer = null;
+  function showToast(msg, ms = 2400) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), ms);
+  }
+
+  /* ---------- IndexedDB (v2 with Quran Cache + Naat Files) ---------- */
+  const DB_NAME = 'AlTaqwaDB_v2';
   function openDB() {
     return new Promise((resolve, reject) => {
       if (!window.indexedDB) return reject(new Error('No IndexedDB'));
@@ -833,6 +1044,7 @@
       req.onupgradeneeded = (e) => {
         const db = e.target.result;
         if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
+        if (!db.objectStoreNames.contains('naats')) db.createObjectStore('naats', { keyPath: 'id' });
       };
       req.onsuccess = () => resolve(req.result);
       req.onerror = () => reject(req.error);
@@ -842,8 +1054,7 @@
     try {
       const db = await openDB();
       return await new Promise((res) => {
-        const tx = db.transaction('kv', 'readonly');
-        const r = tx.objectStore('kv').get(key);
+        const r = db.transaction('kv', 'readonly').objectStore('kv').get(key);
         r.onsuccess = () => res(r.result);
         r.onerror = () => res(null);
       });
@@ -860,7 +1071,7 @@
       });
     } catch {}
   }
-  async function idbClear() {
+  async function idbClearKV() {
     try {
       const db = await openDB();
       await new Promise((res) => {
@@ -871,21 +1082,54 @@
       });
     } catch {}
   }
+  async function naatAll() {
+    try {
+      const db = await openDB();
+      return await new Promise((res) => {
+        const r = db.transaction('naats', 'readonly').objectStore('naats').getAll();
+        r.onsuccess = () => res(r.result || []);
+        r.onerror = () => res([]);
+      });
+    } catch { return []; }
+  }
+  async function naatPut(rec) {
+    const db = await openDB();
+    return new Promise((res) => {
+      const tx = db.transaction('naats', 'readwrite');
+      tx.objectStore('naats').put(rec);
+      tx.oncomplete = () => res(true);
+      tx.onerror = () => res(false);
+    });
+  }
+  async function naatDel(id) {
+    const db = await openDB();
+    return new Promise((res) => {
+      const tx = db.transaction('naats', 'readwrite');
+      tx.objectStore('naats').delete(id);
+      tx.oncomplete = () => res(true);
+      tx.onerror = () => res(false);
+    });
+  }
 
-  /* ---------- App State ---------- */
+  /* ---------- Preferences & Global Audio State ---------- */
   const DEFAULT_PREFS = {
     lang: 'en',
     qari: 'ar.abdurrahmaansudais',
     accent: '#2563eb',
     dark: false,
     use24: false,
-    arSize: 28,
+    arSize: 27,
     tasbihTarget: 85,
     tasbihCount: 0,
-    zikrIndex: 0
+    zikrIndex: 0,
+    fpsTarget: 60,
+    musicVol: 70,
+    soundVol: 90,
+    sfxOn: true,
+    mood: 'happy'
   };
-  let prefs = Object.assign({}, DEFAULT_PREFS, lsGet('altaqwa_prefs_v2', {}));
-  const savePrefs = () => lsSet('altaqwa_prefs_v2', prefs);
+  let prefs = Object.assign({}, DEFAULT_PREFS, lsGet('altaqwa_prefs_v3', lsGet('altaqwa_prefs_v2', {})));
+  const savePrefs = () => lsSet('altaqwa_prefs_v3', prefs);
 
   let testStats = Object.assign({ total: 0, blue: 0, green: 0, red: 0 }, lsGet('altaqwa_test_stats_v1', {}));
   const saveTestStats = () => lsSet('altaqwa_test_stats_v1', testStats);
@@ -900,21 +1144,151 @@
     { name: 'Slate', hex: '#334155' }
   ];
 
-  const EDITION_MAP = {
-    en: 'en.pickthall',
-    hi: 'hi.hindi',
-    ur: 'ur.jalandhry',
-    ar: 'ar.muyassar'
-  };
+  const EDITION_MAP = { en: 'en.pickthall', hi: 'hi.hindi', ur: 'ur.jalandhry', ar: 'ar.muyassar' };
+  const qariAudio = $('qariAudio');
+  const naatAudio = $('naatAudio');
 
-  /* ---------- Helpers ---------- */
-  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-  const $ = (id) => document.getElementById(id);
+  /* ---------- Web Audio Engine (Sound Effects + Ambient Tone) ---------- */
+  let audioCtx = null;
+  let ambientNodes = null;
 
+  function ensureAudioCtx() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    return audioCtx;
+  }
+
+  function playBeep(freq = 640, dur = 0.08, type = 'sine', volScale = 0.25) {
+    if (!prefs.sfxOn || prefs.soundVol <= 0) return;
+    const ctx = ensureAudioCtx();
+    if (!ctx) return;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, ctx.currentTime);
+    const v = Math.max(0.001, (prefs.soundVol / 100) * volScale);
+    gain.gain.setValueAtTime(v, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + dur + 0.02);
+  }
+
+  function playChime(kind) {
+    if (!prefs.sfxOn || prefs.soundVol <= 0) return;
+    if (kind === 'tap') playBeep(580, 0.055, 'triangle', 0.22);
+    else if (kind === 'green' || kind === 'target') {
+      playBeep(523, 0.14, 'sine', 0.28);
+      setTimeout(() => playBeep(659, 0.14, 'sine', 0.28), 90);
+      setTimeout(() => playBeep(784, 0.22, 'sine', 0.3), 180);
+    } else if (kind === 'blue') {
+      playBeep(587, 0.12, 'sine', 0.26);
+      setTimeout(() => playBeep(880, 0.24, 'sine', 0.3), 110);
+    } else if (kind === 'red' || kind === 'over') {
+      playBeep(260, 0.12, 'sawtooth', 0.15);
+      setTimeout(() => playBeep(220, 0.16, 'sawtooth', 0.15), 110);
+    } else if (kind === 'mood') {
+      playBeep(494, 0.09, 'sine', 0.2);
+      setTimeout(() => playBeep(659, 0.14, 'sine', 0.2), 75);
+    }
+  }
+
+  function startAmbient() {
+    const ctx = ensureAudioCtx();
+    if (!ctx) return;
+    stopAmbient();
+    const master = ctx.createGain();
+    master.gain.setValueAtTime(Math.max(0.0001, (prefs.musicVol / 100) * 0.07), ctx.currentTime);
+    master.connect(ctx.destination);
+    const osc1 = ctx.createOscillator();
+    const osc2 = ctx.createOscillator();
+    osc1.type = 'sine'; osc1.frequency.value = 174;
+    osc2.type = 'sine'; osc2.frequency.value = 261;
+    osc1.connect(master); osc2.connect(master);
+    osc1.start(); osc2.start();
+    ambientNodes = { osc1, osc2, master };
+    $('ambientToggleBtn').textContent = '⏹ Stop';
+  }
+  function stopAmbient() {
+    if (ambientNodes) {
+      try { ambientNodes.osc1.stop(); ambientNodes.osc2.stop(); } catch {}
+      ambientNodes = null;
+    }
+    $('ambientToggleBtn').textContent = '▶ Play';
+  }
+  function syncVolumes() {
+    const sv = Math.min(1, Math.max(0, prefs.soundVol / 100));
+    const mv = Math.min(1, Math.max(0, prefs.musicVol / 100));
+    qariAudio.volume = sv;
+    naatAudio.volume = mv;
+    if (ambientNodes && audioCtx) {
+      ambientNodes.master.gain.setValueAtTime(Math.max(0.0001, mv * 0.07), audioCtx.currentTime);
+    }
+    $('soundVolVal').textContent = prefs.soundVol + '%';
+    $('musicVolVal').textContent = prefs.musicVol + '%';
+    $('naatVolBadge').textContent = prefs.musicVol + '%';
+    $('setSoundVol').value = prefs.soundVol;
+    $('setMusicVol').value = prefs.musicVol;
+    $('naatVolSlider').value = prefs.musicVol;
+    $('toggleSfxBtn').textContent = prefs.sfxOn ? 'SFX: ON' : 'SFX: OFF';
+  }
+
+  /* ---------- Universal Speaker (SpeechSynthesis TTS) ---------- */
+  let cachedVoices = [];
+  function loadVoices() {
+    try { cachedVoices = window.speechSynthesis ? window.speechSynthesis.getVoices() : []; } catch {}
+  }
+  loadVoices();
+  if (window.speechSynthesis && 'onvoiceschanged' in window.speechSynthesis) {
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  function stopSpeaking() {
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch {}
+  }
+
+  function speakArabic(arText, fallbackLatin) {
+    stopAudio();
+    if (!window.speechSynthesis) {
+      playChime('tap');
+      showToast('Is browser mein Speaker support nahi hai — Chrome use karo.');
+      return;
+    }
+    stopSpeaking();
+    loadVoices();
+    const arVoice = cachedVoices.find(v => /^ar[-_]/i.test(v.lang)) || cachedVoices.find(v => /arabic/i.test(v.name || ''));
+    const utt = new SpeechSynthesisUtterance(arVoice ? arText : (fallbackLatin || arText));
+    utt.volume = Math.min(1, Math.max(0, prefs.soundVol / 100));
+    utt.rate = arVoice ? 0.82 : 0.88;
+    utt.pitch = 1.0;
+    if (arVoice) {
+      utt.voice = arVoice;
+      utt.lang = arVoice.lang;
+    } else {
+      utt.lang = fallbackLatin ? 'en-IN' : 'ar-SA';
+      showToast('Arabic voice pack nahi mila — transliteration bol raha hoon');
+    }
+    utt.onerror = () => showToast('Speaker error — Phone Media Volume check karo');
+    try {
+      window.speechSynthesis.speak(utt);
+    } catch {
+      showToast('Speaker start nahi hua — dobara tap karo');
+    }
+  }
+
+  /* ---------- Theme, Moods & FPS ---------- */
   function applyTheme() {
     document.documentElement.style.setProperty('--accent', prefs.accent);
     document.documentElement.style.setProperty('--ar-size', prefs.arSize + 'px');
     document.body.classList.toggle('dark', !!prefs.dark);
+    document.body.classList.remove('fps-low', 'fps-mid', 'fps-high');
+    if (prefs.fpsTarget <= 30) document.body.classList.add('fps-low');
+    else if (prefs.fpsTarget <= 60) document.body.classList.add('fps-mid');
+    else document.body.classList.add('fps-high');
+
     const meta = $('metaTheme');
     if (meta) meta.setAttribute('content', prefs.dark ? '#0f172a' : prefs.accent);
     $('toggleDarkBtn').textContent = prefs.dark ? 'On (Dark)' : 'Off (White)';
@@ -923,8 +1297,12 @@
     $('setQari').value = prefs.qari;
     $('setArSize').value = prefs.arSize;
     $('arSizeVal').textContent = prefs.arSize + 'px';
-    $('meaningBadge').textContent = 'Meaning: ' + prefs.lang.toUpperCase();
+    $('meaningBadge').textContent = prefs.lang.toUpperCase();
+    $('setFps').value = prefs.fpsTarget;
+    $('fpsValBadge').textContent = `${prefs.fpsTarget} FPS`;
+    syncVolumes();
     renderSwatches();
+    renderMoods();
   }
 
   function renderSwatches() {
@@ -934,168 +1312,238 @@
     ).join('');
     box.querySelectorAll('.swatch').forEach(b => b.onclick = () => {
       prefs.accent = b.dataset.hex;
+      playChime('tap');
       savePrefs();
       applyTheme();
     });
   }
 
-  /* ---------- Splash Screen (2 sec, won't stall if fonts load slowly) ---------- */
+  const MOODS = [
+    { id: 'happy', label: 'Khush', color: '#16a34a', bg: '#dcfce7', msg: 'Alhamdulillah! Khushi mein shukr ada karo: "Alhamdulillah".', mouth: 'M11 22 Q18 29 25 22', brows: '' },
+    { id: 'peace', label: 'Shant', color: '#2563eb', bg: '#dbeafe', msg: 'MashaAllah! Dil ke sukoon ke liye SubhanAllah padhte raho.', mouth: 'M12 22 Q18 26 24 22', brows: '' },
+    { id: 'normal', label: 'Normal', color: '#64748b', bg: '#f1f5f9', msg: 'Achha din jaye! Ek baar Kalima Tayyibah yaad kar lo.', mouth: 'M12 23 L24 23', brows: '' },
+    { id: 'sad', label: 'Udaas', color: '#d97706', bg: '#fef3c7', msg: 'Pareshan mat ho — Dua padho: "Hasbunallahu wa ni-mal wakeel".', mouth: 'M11 26 Q18 20 25 26', brows: 'M10 13 L15 11 M26 13 L21 11' },
+    { id: 'angry', label: 'Na-khush', color: '#dc2626', bg: '#fee2e2', msg: 'Gussa aaye to kaho: "A-udhu billahi minash-shaytanir-rajeem".', mouth: 'M11 26 Q18 22 25 26', brows: 'M10 11 L16 14 M26 11 L20 14' }
+  ];
+
+  function renderMoods() {
+    $('moodGrid').innerHTML = MOODS.map(m => `
+      <button class="mood-btn ${prefs.mood === m.id ? 'active' : ''}" data-mood="${m.id}">
+        <svg viewBox="0 0 36 36" aria-hidden="true">
+          <circle cx="18" cy="18" r="16" fill="${m.bg}" stroke="${m.color}" stroke-width="2.5"/>
+          ${m.brows ? `<path d="${m.brows}" stroke="${m.color}" stroke-width="2" stroke-linecap="round"/>` : ''}
+          <circle cx="13" cy="16" r="2" fill="${m.color}"/>
+          <circle cx="23" cy="16" r="2" fill="${m.color}"/>
+          <path d="${m.mouth}" stroke="${m.color}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        </svg>
+        <span>${m.label}</span>
+      </button>
+    `).join('');
+    const active = MOODS.find(x => x.id === prefs.mood) || MOODS[0];
+    $('moodMsg').textContent = active.msg;
+    $('moodGrid').querySelectorAll('.mood-btn').forEach(b => b.onclick = () => {
+      prefs.mood = b.dataset.mood;
+      playChime('mood');
+      savePrefs();
+      renderMoods();
+    });
+  }
+
+  /* ---------- Splash Screen (~2s) ---------- */
   setTimeout(() => {
     const sp = $('splash');
-    if (sp) { sp.classList.add('hide'); setTimeout(() => sp.remove(), 500); }
-  }, 2000);
+    if (sp) { sp.classList.add('hide'); setTimeout(() => sp.remove(), 480); }
+  }, 1900);
 
-  /* ---------- Clock & Hijri Date ---------- */
-  function updateClock() {
-    const now = new Date();
-    const h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
-    const hDeg = (h % 12) * 30 + m * 0.5;
-    const mDeg = m * 6 + s * 0.1;
-    const sDeg = s * 6;
-    $('handHour').setAttribute('transform', `rotate(${hDeg} 60 60)`);
-    $('handMin').setAttribute('transform', `rotate(${mDeg} 60 60)`);
-    $('handSec').setAttribute('transform', `rotate(${sDeg} 60 60)`);
+  /* ---------- Clock, Hijri Date & Live FPS Loop ---------- */
+  let lastFrame = 0;
+  let fpsCount = 0;
+  let fpsTimer = performance.now();
+  let liveFps = 60;
 
-    let timeStr;
-    if (prefs.use24) {
-      timeStr = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
-    } else {
-      const ampm = h >= 12 ? 'PM' : 'AM';
-      const h12 = h % 12 || 12;
-      timeStr = `${String(h12).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')} ${ampm}`;
-    }
-    $('digitalClock').textContent = timeStr;
-    $('dateGreg').textContent = now.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-    try {
-      const hijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', { weekday:'long', day:'numeric', month:'long', year:'numeric' }).format(now);
-      $('dateHijri').textContent = hijri;
-    } catch {
-      try {
-        $('dateHijri').textContent = new Intl.DateTimeFormat('en-u-ca-islamic', { day:'numeric', month:'long', year:'numeric' }).format(now) + ' AH';
-      } catch {
-        $('dateHijri').textContent = '';
+  function rafTick(ts) {
+    const minInterval = 1000 / Math.max(15, prefs.fpsTarget || 60);
+    if (ts - lastFrame >= minInterval - 1) {
+      lastFrame = ts;
+      fpsCount++;
+      if ($('tab-quran').classList.contains('active')) {
+        const now = new Date();
+        const ms = now.getMilliseconds();
+        const s = now.getSeconds() + (prefs.fpsTarget >= 60 ? ms / 1000 : 0);
+        const m = now.getMinutes() + s / 60;
+        const h = (now.getHours() % 12) + m / 60;
+        $('handHour').setAttribute('transform', `rotate(${h * 30} 60 60)`);
+        $('handMin').setAttribute('transform', `rotate(${m * 6} 60 60)`);
+        $('handSec').setAttribute('transform', `rotate(${s * 6} 60 60)`);
       }
     }
-  }
-  setInterval(updateClock, 1000);
-  updateClock();
-
-  /* ---------- Data: 6 Kalimas ---------- */
-  const KALIMAS = [
-    {
-      num: 1, title: 'Kalima Tayyibah (Purity)',
-      ar: 'لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَّسُوْلُ اللّٰهِ',
-      tr: 'La ilaha illallahu Muhammadur Rasulullah',
-      en: 'There is no god worthy of worship except Allah, and Muhammad is His Messenger.',
-      hi: 'Allah ke siwa koi ibadat ke laayaq nahi, aur Muhammad (ﷺ) Allah ke Rasool hain.',
-      ur: 'اللہ کے سوا کوئی معبود نہیں، اور محمد (ﷺ) اللہ کے رسول ہیں۔'
-    },
-    {
-      num: 2, title: 'Kalima Shahadah (Testimony)',
-      ar: 'أَشْهَدُ أَنْ لَّا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيْكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُوْلُهُ',
-      tr: 'Ash-hadu alla ilaha illallahu wahdahu la sharika lahu wa ash-hadu anna Muhammadan abduhu wa rasuluhu',
-      en: 'I bear witness that no deity exists except Allah alone without partner, and I bear witness that Muhammad is His servant and Messenger.',
-      hi: 'Main gawahi deta hoon ki Allah ek hai uska koi shareek nahi, aur main gawahi deta hoon ki Muhammad (ﷺ) uske bande aur Rasool hain.',
-      ur: 'میں گواہی دیتا ہوں کہ اللہ اکیلا ہے، اس کا کوئی شریک نہیں، اور میں گواہی دیتا ہوں کہ محمد (ﷺ) اس کے بندے اور رسول ہیں۔'
-    },
-    {
-      num: 3, title: 'Kalima Tamjid (Glorification)',
-      ar: 'سُبْحَانَ اللّٰهِ وَالْحَمْدُ لِلّٰهِ وَلَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ الْعَلِيِّ الْعَظِيْمِ',
-      tr: 'Subhanallahi walhamdulillahi wa la ilaha illallahu wallahu akbar, wa la hawla wa la quwwata illa billahil aliyyil azeem',
-      en: 'Glory belongs to Allah, all praise belongs to Allah, none is worthy of worship except Allah, Allah is Greatest, and all strength comes solely from Allah the Most High, the Supreme.',
-      hi: 'Allah paak hai, sab tareef Allah ke liye hai, uske siwa koi maabood nahi, Allah sabse bada hai, aur buraai se bachne aur neki ki taaqat sirf buland o azmat wale Allah hi se hai.',
-      ur: 'اللہ پاک ہے، تمام تعریف اللہ کے لیے ہے، اللہ کے سوا کوئی معبود نہیں، اللہ سب سے بڑا ہے، اور گناہ سے بچنے اور نیکی کی قوت صرف بلند و عظیم اللہ کی مدد سے ہے۔'
-    },
-    {
-      num: 4, title: 'Kalima Tawhid (Oneness)',
-      ar: 'لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِيْ وَيُمِيْتُ، وَهُوَ حَيٌّ لَّا يَمُوْتُ أَبَدًا أَبَدًا، ذُو الْجَلَالِ وَالْإِكْرَامِ، بِيَدِهِ الْخَيْرُ، وَهُوَ عَلٰى كُلِّ شَيْءٍ قَدِيْرٌ',
-      tr: 'La ilaha illallahu wahdahu la sharika lahu lahul mulku wa lahul hamdu yuhyi wa yumitu wa huwa hayyul la yamutu abadan abada, dhul jalali wal ikram, biyadihil khair, wa huwa ala kulli shayin qadir',
-      en: 'None is worthy of worship except Allah alone with no partner. Sovereignty and praise belong to Him. He gives life and causes death; He lives forever and never dies. Possessor of Majesty and Honor, all goodness rests in His hands, and He holds power over every single thing.',
-      hi: 'Allah ke siwa koi maabood nahi, woh akela hai uska koi shareek nahi. Baadshahi aur tareef usi ki hai, wahi zinda karta aur maut deta hai, woh hamesha zinda rehne wala hai. Azmat aur izzat ka malik, bhalai usi ke haath mein hai aur woh har cheez par qadir hai.',
-      ur: 'اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے اور اس کا کوئی شریک نہیں۔ بادشاہی اور تعریف اسی کے لیے ہے، وہی زندہ کرتا اور موت دیتا ہے، وہ ہمیشہ زندہ رہنے والا ہے، جلال و عزت والا ہے، ہر بھلائی اسی کے ہاتھ میں ہے اور وہ ہر چیز پر قادر ہے۔'
-    },
-    {
-      num: 5, title: 'Kalima Istighfar (Forgiveness)',
-      ar: 'أَسْتَغْفِرُ اللّٰهَ رَبِّيْ مِنْ كُلِّ ذَنْبٍ أَذْنَبْتُهُ عَمَدًا أَوْ خَطَأً سِرًّا أَوْ عَلَانِيَةً وَأَتُوْبُ إِلَيْهِ مِنَ الذَّنْبِ الَّذِيْ أَعْلَمُ وَمِنَ الذَّنْبِ الَّذِيْ لَا أَعْلَمُ، إِنَّكَ أَنْتَ عَلَّامُ الْغُيُوْبِ وَسَتَّارُ الْعُيُوْبِ وَغَفَّارُ الذُّنُوْبِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ الْعَلِيِّ الْعَظِيْمِ',
-      tr: 'Astaghfirullaha rabbi min kulli dhambin adhnabtuhu amadan aw khata-an sirran aw alaniyatan wa atubu ilayhi minadh dhambil ladhi a-lamu wa minadh dhambil ladhi la a-lamu, innaka anta allamul ghuyubi wa sattarul uyubi wa ghaffarudh dhunubi, wa la hawla wa la quwwata illa billahil aliyyil azeem',
-      en: 'I seek forgiveness from Allah my Lord for every sin I committed knowingly or by mistake, secretly or openly. I repent to Him for sins I remember and sins I do not know. Truly You know all hidden matters, conceal faults, and forgive sins. Power belongs only to Allah the Most High, the Supreme.',
-      hi: 'Main apne Rab Allah se har us gunaah ki maafi maangta hoon jo maine jaan-boojhkar ya anjaane mein, chhup kar ya khule aam kiya, aur un gunaahon se bhi tauba karta hoon jinhein main jaanta hoon ya nahi jaanta. Beshak Tu chhupi baaton ka jaanne wala, aibon ko chhupane wala aur gunaahon ko bakhshne wala hai.',
-      ur: 'میں اپنے رب اللہ سے ہر اس گناہ کی معافی مانگتا ہوں جو میں نے جان بوجھ کر یا انجانے میں، چھپ کر یا کھلے عام کیا، اور ان گناہوں سے بھی توبہ کرتا ہوں جنہیں میں جانتا ہوں یا نہیں جانتا۔ بے شک تو غیب کا جاننے والا، عیبوں کا چھپانے والا اور گناہوں کو معاف کرنے والا ہے۔'
-    },
-    {
-      num: 6, title: 'Kalima Radd-e-Kufr (Rejecting Disbelief)',
-      ar: 'اللّٰهُمَّ إِنِّيْ أَعُوْذُ بِكَ مِنْ أَنْ أُشْرِكَ بِكَ شَيْئًا وَأَنَا أَعْلَمُ بِهِ وَأَسْتَغْفِرُكَ لِمَا لَا أَعْلَمُ بِهِ، تُبْتُ عَنْهُ وَتَبَرَّأْتُ مِنَ الْكُفْرِ وَالشِّرْكِ وَالْكِذْبِ وَالْغِيْبَةِ وَالْبِدْعَةِ وَالنَّمِيْمَةِ وَالْفَوَاحِشِ وَالْبُهْتَانِ وَالْمَعَاصِيْ كُلِّهَا، وَأَسْلَمْتُ وَأَقُوْلُ لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَّسُوْلُ اللّٰهِ',
-      tr: 'Allahumma inni audhu bika min an ushrika bika shay-an wa ana a-lamu bihi wa astaghfiruka lima la a-lamu bihi, tubtu anhu wa tabarra-tu minal kufri wash-shirki wal kidhbi wal ghibati wal bid-ati wan-namimati wal fawahishi wal buhtani wal ma-asi kulliha, wa aslamtu wa aqulu la ilaha illallahu Muhammadur Rasulullah',
-      en: 'O Allah, I seek refuge in You from knowingly associating any partner with You, and I ask forgiveness for anything done unknowingly. I repent and stay clear of disbelief, polytheism, lying, backbiting, harmful innovation, gossip, indecency, slander, and all sins. I submit myself and declare: there is no deity except Allah, Muhammad is His Messenger.',
-      hi: 'Aye Allah, main Teri panah chahta hoon isse ki jaan kar kisi ko Tera shareek banaun, aur jo anjaane mein hua usse maafi maangta hoon. Main kufr, shirk, jhooth, gheebat, bidat, chugli, be-hayai, buhtan aur tamaam gunaahon se tauba karke door hota hoon, aur imaan la kar kehta hoon ki Allah ke siwa koi maabood nahi aur Muhammad (ﷺ) Allah ke Rasool hain.',
-      ur: 'اے اللہ! میں تیری پناہ چاہتا ہوں اس سے کہ جان بوجھ کر کسی کو تیرا شریک ٹھہراؤں، اور انجانے میں ہونے والی خطا سے معافی مانگتا ہوں۔ میں کفر، شرک، جھوٹ، غیبت، بدعت، چغلی، بے حیائی، بہتان اور تمام گناہوں سے توبہ کر کے بیزار ہوتا ہوں، اور اقرار کرتا ہوں کہ اللہ کے سوا کوئی معبود نہیں اور محمد (ﷺ) اللہ کے رسول ہیں۔'
+    if (ts - fpsTimer >= 1000) {
+      liveFps = Math.min(240, Math.round((fpsCount * 1000) / (ts - fpsTimer)));
+      fpsCount = 0;
+      fpsTimer = ts;
+      $('fpsTopBadge').textContent = `~${liveFps} FPS`;
+      const modeName = prefs.fpsTarget <= 30 ? 'Battery Saver' : prefs.fpsTarget <= 60 ? 'Smooth' : prefs.fpsTarget <= 90 ? 'High' : 'Ultra';
+      $('fpsDesc').textContent = `${modeName} (${prefs.fpsTarget} target) • Live: ~${liveFps} FPS`;
     }
+    requestAnimationFrame(rafTick);
+  }
+  requestAnimationFrame(rafTick);
+
+  function updateClockText() {
+    const now = new Date();
+    const h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
+    const timeStr = prefs.use24
+      ? `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`
+      : `${String(h % 12 || 12).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')} ${h >= 12 ? 'PM' : 'AM'}`;
+    $('digitalClock').textContent = timeStr;
+    $('dateGreg').textContent = now.toLocaleDateString('en-IN', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+    try {
+      $('dateHijri').textContent = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', { weekday:'long', day:'numeric', month:'long', year:'numeric' }).format(now);
+    } catch {
+      try { $('dateHijri').textContent = new Intl.DateTimeFormat('en-u-ca-islamic', { day:'numeric', month:'long', year:'numeric' }).format(now) + ' AH'; } catch {}
+    }
+  }
+  setInterval(updateClockText, 1000);
+  updateClockText();
+
+  /* ---------- Illustrated SVG Picture Badges for Duas ---------- */
+  function duaSvg(iconKey) {
+    const map = {
+      sleep: ['#eef2ff','#4f46e5','<path d="M26 14a10 10 0 1 1-10 10 11 11 0 0 0 10-10z" fill="#4f46e5"/><circle cx="13" cy="12" r="2" fill="#f59e0b"/><circle cx="18" cy="8" r="1.4" fill="#f59e0b"/>'],
+      wake: ['#fef3c7','#d97706','<circle cx="20" cy="22" r="7" fill="#f59e0b"/><path d="M20 7v4M9 12l3 3M31 12l-3 3M6 26h28" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>'],
+      food: ['#dcfce7','#16a34a','<circle cx="20" cy="21" r="10" fill="#fff" stroke="#16a34a" stroke-width="2.5"/><path d="M12 10v22M8 10v7c0 3 4 3 4 0v-7M29 10v22M29 10c4 2 4 9 0 11" stroke="#16a34a" stroke-width="2" fill="none" stroke-linecap="round"/>'],
+      home: ['#e0f2fe','#0284c7','<path d="M7 20L20 9l13 11v12H7z" fill="#bae6fd" stroke="#0284c7" stroke-width="2.4" stroke-linejoin="round"/><rect x="17" y="23" width="6" height="9" fill="#0284c7"/>'],
+      travel: ['#f3e8ff','#7c3aed','<rect x="8" y="16" width="24" height="10" rx="3" fill="#ddd6fe" stroke="#7c3aed" stroke-width="2.3"/><path d="M12 16l3-6h10l3 6" stroke="#7c3aed" stroke-width="2.3" fill="#fff"/><circle cx="14" cy="27" r="3" fill="#7c3aed"/><circle cx="26" cy="27" r="3" fill="#7c3aed"/>'],
+      masjid: ['#d1fae5','#059669','<path d="M10 31V20c0-6 10-12 10-12s10 6 10 12v11z" fill="#a7f3d0" stroke="#059669" stroke-width="2.3"/><path d="M20 4v4M18 31v-7a2 2 0 1 1 4 0v7" stroke="#059669" stroke-width="2.2" fill="#059669"/>'],
+      book: ['#fef9c3','#ca8a04','<path d="M6 12c5 0 10 2 14 5 4-3 9-5 14-5v18c-5 0-10 2-14 5-4-3-9-5-14-5z" fill="#fef08a" stroke="#ca8a04" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 17v18" stroke="#ca8a04" stroke-width="2"/>'],
+      parents: ['#fce7f3','#db2777','<path d="M20 31S8 23.5 8 15a6.5 6.5 0 0 1 12-3.5A6.5 6.5 0 0 1 32 15c0 8.5-12 16-12 16z" fill="#f9a8d4" stroke="#db2777" stroke-width="2.2"/>'],
+      heal: ['#fee2e2','#dc2626','<rect x="7" y="10" width="26" height="20" rx="5" fill="#fecaca" stroke="#dc2626" stroke-width="2.2"/><path d="M20 14v12M14 20h12" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>'],
+      help: ['#eff6ff','#2563eb','<path d="M20 7l10 5v8c0 6-4.5 11-10 13-5.5-2-10-7-10-13v-8z" fill="#bfdbfe" stroke="#2563eb" stroke-width="2.2"/><path d="M15 20l3.5 3.5 6.5-7" stroke="#2563eb" stroke-width="2.6" fill="none" stroke-linecap="round"/>']
+    };
+    const p = map[iconKey] || map.help;
+    return `<div class="dua-pic" style="background:${p[0]};border-color:${p[1]}40;"><svg viewBox="0 0 40 40" aria-hidden="true">${p[2]}</svg></div>`;
+  }
+
+  /* ---------- Data: 6 Kalimas, 20 Illustrated Duas, 99 Names, 30 Paras ---------- */
+  const KALIMAS = [
+    { num:1, title:'Kalima Tayyibah (Purity)', ar:'لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَّسُوْلُ اللّٰهِ', tr:'La ilaha illallahu Muhammadur Rasulullah',
+      en:'There is no god worthy of worship except Allah, and Muhammad is His Messenger.',
+      hi:'Allah ke siwa koi ibadat ke laayaq nahi, aur Muhammad (ﷺ) Allah ke Rasool hain.',
+      ur:'اللہ کے سوا کوئی معبود نہیں، اور محمد (ﷺ) اللہ کے رسول ہیں۔' },
+    { num:2, title:'Kalima Shahadah (Testimony)', ar:'أَشْهَدُ أَنْ لَّا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيْكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُوْلُهُ', tr:'Ash-hadu alla ilaha illallahu wahdahu la sharika lahu wa ash-hadu anna Muhammadan abduhu wa rasuluhu',
+      en:'I bear witness that none is worthy of worship except Allah alone without partner, and I bear witness that Muhammad is His servant and Messenger.',
+      hi:'Main gawahi deta hoon ki Allah ek hai uska koi shareek nahi, aur Muhammad (ﷺ) uske bande aur Rasool hain.',
+      ur:'میں گواہی دیتا ہوں کہ اللہ اکیلا ہے، اس کا کوئی شریک نہیں، اور میں گواہی دیتا ہوں کہ محمد (ﷺ) اس کے بندے اور رسول ہیں۔' },
+    { num:3, title:'Kalima Tamjid (Glorification)', ar:'سُبْحَانَ اللّٰهِ وَالْحَمْدُ لِلّٰهِ وَلَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ الْعَلِيِّ الْعَظِيْمِ', tr:'Subhanallahi walhamdulillahi wa la ilaha illallahu wallahu akbar, wa la hawla wa la quwwata illa billahil aliyyil azeem',
+      en:'Glory belongs to Allah, all praise belongs to Allah, none is worthy of worship except Allah, Allah is Greatest, and strength comes solely from Allah the Most High, the Supreme.',
+      hi:'Allah paak hai, sab tareef Allah ke liye hai, uske siwa koi maabood nahi, Allah sabse bada hai, aur taaqat sirf Allah hi se hai.',
+      ur:'اللہ پاک ہے، تمام تعریف اللہ کے لیے ہے، اللہ کے سوا کوئی معبود نہیں، اللہ سب سے بڑا ہے، اور قوت صرف بلند و عظیم اللہ سے ہے۔' },
+    { num:4, title:'Kalima Tawhid (Oneness)', ar:'لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِيْ وَيُمِيْتُ، وَهُوَ حَيٌّ لَّا يَمُوْتُ أَبَدًا أَبَدًا، ذُو الْجَلَالِ وَالْإِكْرَامِ، بِيَدِهِ الْخَيْرُ، وَهُوَ عَلٰى كُلِّ شَيْءٍ قَدِيْرٌ', tr:'La ilaha illallahu wahdahu la sharika lahu lahul mulku wa lahul hamdu yuhyi wa yumitu wa huwa hayyul la yamutu abadan abada, dhul jalali wal ikram, biyadihil khair, wa huwa ala kulli shayin qadir',
+      en:'None is worthy of worship except Allah alone without partner. Sovereignty and praise belong to Him. He gives life and causes death and lives forever. Possessor of Majesty and Honor, all goodness is in His hands, and He has power over everything.',
+      hi:'Allah ke siwa koi maabood nahi, woh akela hai. Baadshahi aur tareef usi ki hai, wahi zinda karta aur maut deta hai, hamesha zinda hai, aur har cheez par qadir hai.',
+      ur:'اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، بادشاہی اور تعریف اسی کی ہے، وہی زندہ کرتا اور موت دیتا ہے، ہمیشہ زندہ رہنے والا ہے اور ہر چیز پر قادر ہے۔' },
+    { num:5, title:'Kalima Istighfar (Forgiveness)', ar:'أَسْتَغْفِرُ اللّٰهَ رَبِّيْ مِنْ كُلِّ ذَنْبٍ أَذْنَبْتُهُ عَمَدًا أَوْ خَطَأً سِرًّا أَوْ عَلَانِيَةً وَأَتُوْبُ إِلَيْهِ مِنَ الذَّنْبِ الَّذِيْ أَعْلَمُ وَمِنَ الذَّنْبِ الَّذِيْ لَا أَعْلَمُ، إِنَّكَ أَنْتَ عَلَّامُ الْغُيُوْبِ وَسَتَّارُ الْعُيُوْبِ وَغَفَّارُ الذُّنُوْبِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ الْعَلِيِّ الْعَظِيْمِ', tr:'Astaghfirullaha rabbi min kulli dhambin adhnabtuhu amadan aw khata-an sirran aw alaniyatan wa atubu ilayhi minadh dhambil ladhi a-lamu wa minadh dhambil ladhi la a-lamu, innaka anta allamul ghuyubi wa sattarul uyubi wa ghaffarudh dhunubi, wa la hawla wa la quwwata illa billahil aliyyil azeem',
+      en:'I seek forgiveness from Allah my Lord for every sin committed knowingly or by mistake, secretly or openly, and I repent for sins known and unknown. You know all hidden things, conceal faults, and forgive sins.',
+      hi:'Main apne Rab Allah se har jaan-boojhkar ya anjaane mein kiye gunaah ki maafi maangta hoon aur tauba karta hoon. Tu chhupi baatein jaanne aur gunaah bakhshne wala hai.',
+      ur:'میں اپنے رب اللہ سے ہر جان بوجھ کر یا انجانے میں کیے گئے گناہ کی معافی مانگتا ہوں اور توبہ کرتا ہوں۔ بے شک تو غیب کا جاننے والا اور گناہوں کو بخشنے والا ہے۔' },
+    { num:6, title:'Kalima Radd-e-Kufr (Rejecting Disbelief)', ar:'اللّٰهُمَّ إِنِّيْ أَعُوْذُ بِكَ مِنْ أَنْ أُشْرِكَ بِكَ شَيْئًا وَأَنَا أَعْلَمُ بِهِ وَأَسْتَغْفِرُكَ لِمَا لَا أَعْلَمُ بِهِ، تُبْتُ عَنْهُ وَتَبَرَّأْتُ مِنَ الْكُفْرِ وَالشِّرْكِ وَالْكِذْبِ وَالْغِيْبَةِ وَالْبِدْعَةِ وَالنَّمِيْمَةِ وَالْفَوَاحِشِ وَالْبُهْتَانِ وَالْمَعَاصِيْ كُلِّهَا، وَأَسْلَمْتُ وَأَقُوْلُ لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَّسُوْلُ اللّٰهِ', tr:'Allahumma inni audhu bika min an ushrika bika shay-an wa ana a-lamu bihi wa astaghfiruka lima la a-lamu bihi, tubtu anhu wa tabarra-tu minal kufri wash-shirki wal kidhbi wal ghibati wal bid-ati wan-namimati wal fawahishi wal buhtani wal ma-asi kulliha, wa aslamtu wa aqulu la ilaha illallahu Muhammadur Rasulullah',
+      en:'O Allah, I seek refuge in You from knowingly associating any partner with You, and seek forgiveness for what I do unknowingly. I repent from disbelief, lying, backbiting, gossip, indecency, slander, and all sins, and declare: none is worthy of worship except Allah, Muhammad is His Messenger.',
+      hi:'Aye Allah, main Teri panah maangta hoon ki jaan kar kisi ko Tera shareek banaun, aur tamaam gunaahon se tauba karke kehta hoon ki Allah ke siwa koi maabood nahi aur Muhammad (ﷺ) Allah ke Rasool hain.',
+      ur:'اے اللہ! میں تیری پناہ مانگتا ہوں کہ جان بوجھ کر کسی کو تیرا شریک بناؤں اور تمام گناہوں سے توبہ کرتا ہوں اور اقرار کرتا ہوں کہ اللہ کے سوا کوئی معبود نہیں اور محمد (ﷺ) اللہ کے رسول ہیں۔' }
   ];
 
-  /* ---------- Data: 20 Daily Masnoon Duas ---------- */
   const DUAS = [
-    { cat: 'Morning & Night', title: 'Before Sleeping (Sone se pehle)', ar: 'بِاسْمِكَ اللّٰهُمَّ أَمُوْتُ وَأَحْيَا', tr: 'Bismika Allahumma amutu wa ahya', en: 'In Your name, O Allah, I sleep and wake.', hi: 'Aye Allah, Tere naam se main sota aur uthta hoon.', ur: 'اے اللہ! تیرے نام کے ساتھ میں مرتا (سوتا) اور جیتا (جاگتا) ہوں۔' },
-    { cat: 'Morning & Night', title: 'Waking Up (So kar uthne par)', ar: 'الْحَمْدُ لِلّٰهِ الَّذِيْ أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُوْرُ', tr: 'Alhamdulillahil ladhi ahyana ba-da ma amatana wa ilayhin nushur', en: 'All praise is for Allah who restored us to life after sleep, and to Him is the return.', hi: 'Sab tareef Allah ki hai jisne humein sone ke baad zinda kiya aur usi ki taraf lautna hai.', ur: 'تمام تعریف اللہ کی ہے جس نے ہمیں موت (نیند) کے بعد زندگی بخشی اور اسی کی طرف لوٹ کر جانا ہے۔' },
-    { cat: 'Food', title: 'Before Eating (Khane se pehle)', ar: 'بِسْمِ اللّٰهِ', tr: 'Bismillah', en: 'In the name of Allah.', hi: 'Allah ke naam se shuru.', ur: 'اللہ کے نام سے شروع۔' },
-    { cat: 'Food', title: 'If Forgot Bismillah (Bhoolne par)', ar: 'بِسْمِ اللّٰهِ أَوَّلَهُ وَآخِرَهُ', tr: 'Bismillahi awwalahu wa akhirahu', en: 'In Allah’s name at the start and at the end.', hi: 'Shuru mein bhi aur aakhir mein bhi Allah ka naam.', ur: 'شروع اور آخر دونوں میں اللہ کے نام سے۔' },
-    { cat: 'Food', title: 'After Eating (Khane ke baad)', ar: 'الْحَمْدُ لِلّٰهِ الَّذِيْ أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِيْنَ', tr: 'Alhamdulillahil ladhi at-amana wa saqana wa ja-alana muslimin', en: 'Praise be to Allah who fed us, gave us drink, and made us Muslims.', hi: 'Allah ka shukr jisne humein khilaya, pilaya aur Musalman banaya.', ur: 'تمام تعریف اللہ کی ہے جس نے ہمیں کھلایا، پلایا اور مسلمان بنایا۔' },
-    { cat: 'Home & Travel', title: 'Leaving Home (Ghar se nikalte waqt)', ar: 'بِسْمِ اللّٰهِ تَوَكَّلْتُ عَلَى اللّٰهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ', tr: 'Bismillahi tawakkaltu alallahi wa la hawla wa la quwwata illa billah', en: 'With Allah’s name, I place my trust in Allah; power belongs only to Him.', hi: 'Allah ke naam se, maine Allah par bharosa kiya aur taaqat sirf usi ki taraf se hai.', ur: 'اللہ کے نام سے، میں نے اللہ پر بھروسہ کیا، اور قوت صرف اللہ ہی سے ہے۔' },
-    { cat: 'Home & Travel', title: 'Entering Home (Ghar mein dakhil hote waqt)', ar: 'بِسْمِ اللّٰهِ وَلَجْنَا وَبِسْمِ اللّٰهِ خَرَجْنَا وَعَلٰى رَبِّنَا تَوَكَّلْنَا', tr: 'Bismillahi walajna wa bismillahi kharajna wa ala rabbina tawakkalna', en: 'In Allah’s name we enter and leave, and on our Lord we rely.', hi: 'Allah ke naam se hum dakhil hue aur nikle, aur apne Rab par bharosa kiya.', ur: 'اللہ کے نام سے ہم داخل ہوئے اور نکلے اور اپنے رب پر بھروسہ کیا۔' },
-    { cat: 'Home & Travel', title: 'Journey / Travel (Safar ki dua)', ar: 'سُبْحَانَ الَّذِيْ سَخَّرَ لَنَا هٰذَا وَمَا كُنَّا لَهُ مُقْرِنِيْنَ وَإِنَّا إِلٰى رَبِّنَا لَمُنْقَلِبُوْنَ', tr: 'Subhanal ladhi sakh-khara lana hadha wa ma kunna lahu muqrinin wa inna ila rabbina lamunqalibun', en: 'Glory to Him who brought this under our service, which we could not manage alone; truly we return to our Lord.', hi: 'Paak hai woh zaat jisne yeh sawari humare bas mein di aur humein apne Rab ki taraf lautna hai.', ur: 'پاک ہے وہ ذات جس نے اسے ہمارے قابو میں کر دیا اور ہمیں اپنے رب کی طرف لوٹ کر جانا ہے۔' },
-    { cat: 'Masjid', title: 'Entering Masjid (Masjid aate waqt)', ar: 'اللّٰهُمَّ افْتَحْ لِيْ أَبْوَابَ رَحْمَتِكَ', tr: 'Allahummaf-tah li abwaba rahmatik', en: 'O Allah, open the doors of Your mercy for me.', hi: 'Aye Allah, mere liye Apni rehmat ke darwaze khol de.', ur: 'اے اللہ! میرے لیے اپنی رحمت کے دروازے کھول دے۔' },
-    { cat: 'Masjid', title: 'Leaving Masjid (Masjid se nikalte waqt)', ar: 'اللّٰهُمَّ إِنِّيْ أَسْأَلُكَ مِنْ فَضْلِكَ', tr: 'Allahumma inni as-aluka min fadlik', en: 'O Allah, I ask You for Your grace and bounty.', hi: 'Aye Allah, main Tujhse Tere fazl ka sawaal karta hoon.', ur: 'اے اللہ! میں تجھ سے تیرے فضل کا سوال کرتا ہوں۔' },
-    { cat: 'Guidance & Family', title: 'For Knowledge (Ilm ki dua)', ar: 'رَبِّ زِدْنِيْ عِلْمًا', tr: 'Rabbi zidni ilma', en: 'My Lord, increase me in beneficial knowledge.', hi: 'Aye mere Rab, mere ilm mein izafa farma.', ur: 'اے میرے رب! میرے علم میں اضافہ فرما۔' },
-    { cat: 'Guidance & Family', title: 'For Parents (Maa-Baap ke liye)', ar: 'رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِيْ صَغِيْرًا', tr: 'Rabbir-hamhuma kama rabbayani saghira', en: 'My Lord, show mercy to them as they raised me when I was small.', hi: 'Aye mere Rab, un par rehm farma jaise unhone mujhe bachpan mein paala.', ur: 'اے میرے رب! ان پر رحم فرما جیسے انہوں نے مجھے بچپن میں پالا۔' },
-    { cat: 'Guidance & Family', title: 'Good in Both Worlds (Rabbana Atina)', ar: 'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ', tr: 'Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina adhaban-nar', en: 'Our Lord, grant us good in this world and in the Hereafter, and protect us from the Fire.', hi: 'Aye hamare Rab, humein duniya aur aakhirat dono mein bhalai de aur aag ke azaab se bacha.', ur: 'اے ہمارے رب! ہمیں دنیا اور آخرت میں بھلائی عطا فرما اور آگ کے عذاب سے بچا۔' },
-    { cat: 'Daily Help', title: 'Ease in Tasks (Kaam ki aasani)', ar: 'رَبِّ اشْرَحْ لِيْ صَدْرِيْ وَيَسِّرْ لِيْ أَمْرِيْ', tr: 'Rabbish-rah li sadri wa yassir li amri', en: 'My Lord, expand my chest and make my task easy for me.', hi: 'Aye mere Rab, mera seena khol de aur mera kaam aasaan farma.', ur: 'اے میرے رب! میرا سینہ کھول دے اور mera کام آسان فرما۔' },
-    { cat: 'Daily Help', title: 'Seeking Forgiveness (Maafi ki dua)', ar: 'أَسْتَغْفِرُ اللّٰهَ الْعَظِيْمَ', tr: 'Astaghfirullahal Azeem', en: 'I ask forgiveness from Allah, the Supreme.', hi: 'Main azmat wale Allah se maafi maangta hoon.', ur: 'میں عظمت والے اللہ سے معافی مانگتا ہوں۔' },
-    { cat: 'Daily Help', title: 'During Difficulty (Pareshani ke waqt)', ar: 'حَسْبُنَا اللّٰهُ وَنِعْمَ الْوَكِيْلُ', tr: 'Hasbunallahu wa ni-mal wakeel', en: 'Allah is sufficient for us, and the best Guardian.', hi: 'Allah hamare liye kaafi hai aur wahi sabse behtar kaarsaz hai.', ur: 'اللہ ہمارے لیے کافی ہے اور وہ بہترین کارساز ہے۔' },
-    { cat: 'Daily Help', title: 'Healing / Health (Shifa ki dua)', ar: 'اللّٰهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَاسَ، اشْفِ وَأَنْتَ الشَّافِيْ', tr: 'Allahumma rabban-nas adh-hibil bas, ishfi wa antash-shafi', en: 'O Lord of mankind, remove this hardship and heal, for You alone grant healing.', hi: 'Aye insaanon ke Rab, takleef door kar de aur shifa de, Tu hi shifa dene wala hai.', ur: 'اے لوگوں کے رب! تکلیف دور فرما اور شفا دے، تو ہی شفا دینے والا ہے۔' },
-    { cat: 'Daily Help', title: 'Steadfast Heart (Hidayat par qayam)', ar: 'رَبَّنَا لَا تُزِغْ قُلُوْبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَّدُنْكَ رَحْمَةً', tr: 'Rabbana la tuzigh qulubana ba-da idh hadaytana wa hab lana min ladunka rahmah', en: 'Our Lord, keep our hearts firm after guiding us, and grant us mercy from You.', hi: 'Aye hamare Rab, hidayat ke baad hamare dilon ko tedha na hone de aur Apni rehmat ata farma.', ur: 'اے ہمارے رب! ہدایت کے بعد ہمارے دلوں کو نہ پھیر اور ہمیں اپنی طرف سے رحمت عطا فرما۔' },
-    { cat: 'Daily Help', title: 'After Sneezing (Chheenk aane par)', ar: 'الْحَمْدُ لِلّٰهِ', tr: 'Alhamdulillah', en: 'All praise belongs to Allah.', hi: 'Sab tareef Allah ke liye hai.', ur: 'تمام تعریف اللہ کے لیے ہے۔' },
-    { cat: 'Daily Help', title: 'Gratitude (Shukr ki dua)', ar: 'الْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ', tr: 'Alhamdulillahi rabbil alamin', en: 'All praise belongs to Allah, Lord of all worlds.', hi: 'Sab tareef Allah ke liye hai jo tamaam jahanon ka Rab hai.', ur: 'تمام تعریف اللہ کے لیے ہے جو تمام جہانوں کا رب ہے۔' }
+    { icon:'sleep', cat:'Sone Ki Dua', title:'Before Sleeping (Sone se pehle)', ar:'بِاسْمِكَ اللّٰهُمَّ أَمُوْتُ وَأَحْيَا', tr:'Bismika Allahumma amutu wa ahya', en:'In Your name, O Allah, I sleep and wake.', hi:'Aye Allah, Tere naam se main sota aur uthta hoon.', ur:'اے اللہ! تیرے نام سے میں سوتا اور جاگتا ہوں۔' },
+    { icon:'wake', cat:'Uthne Ki Dua', title:'Waking Up (So kar uthne par)', ar:'الْحَمْدُ لِلّٰهِ الَّذِيْ أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُوْرُ', tr:'Alhamdulillahil ladhi ahyana ba-da ma amatana wa ilayhin nushur', en:'Praise is for Allah who gave us life after sleep, and to Him is the return.', hi:'Sab tareef Allah ki hai jisne humein sone ke baad uthaya.', ur:'تمام تعریف اللہ کی ہے جس نے ہمیں نیند کے بعد بیدار کیا۔' },
+    { icon:'food', cat:'Khana Shuru', title:'Before Eating (Khane se pehle)', ar:'بِسْمِ اللّٰهِ', tr:'Bismillah', en:'In the name of Allah.', hi:'Allah ke naam se shuru.', ur:'اللہ کے نام سے شروع۔' },
+    { icon:'food', cat:'Bismillah Bhoolna', title:'If Forgot Bismillah (Bhoolne par)', ar:'بِسْمِ اللّٰهِ أَوَّلَهُ وَآخِرَهُ', tr:'Bismillahi awwalahu wa akhirahu', en:'In Allah’s name at the start and end.', hi:'Shuru aur aakhir dono mein Allah ka naam.', ur:'شروع اور آخر دونوں میں اللہ کے نام سے۔' },
+    { icon:'food', cat:'Khana Khatam', title:'After Eating (Khane ke baad)', ar:'الْحَمْدُ لِلّٰهِ الَّذِيْ أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِيْنَ', tr:'Alhamdulillahil ladhi at-amana wa saqana wa ja-alana muslimin', en:'Praise to Allah who fed us, gave drink, and made us Muslims.', hi:'Allah ka shukr jisne khilaya, pilaya aur Musalman banaya.', ur:'اللہ کا شکر جس نے کھلایا، پلایا اور مسلمان بنایا۔' },
+    { icon:'home', cat:'Ghar Se Nikalna', title:'Leaving Home (Ghar se nikalte waqt)', ar:'بِسْمِ اللّٰهِ تَوَكَّلْتُ عَلَى اللّٰهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ', tr:'Bismillahi tawakkaltu alallahi wa la hawla wa la quwwata illa billah', en:'With Allah’s name, I rely on Allah; power is only from Him.', hi:'Allah ke naam se, maine Allah par bharosa kiya.', ur:'اللہ کے نام سے، میں نے اللہ پر بھروسہ کیا۔' },
+    { icon:'home', cat:'Ghar Mein Aana', title:'Entering Home (Ghar aate waqt)', ar:'بِسْمِ اللّٰهِ وَلَجْنَا وَبِسْمِ اللّٰهِ خَرَجْنَا وَعَلٰى رَبِّنَا تَوَكَّلْنَا', tr:'Bismillahi walajna wa bismillahi kharajna wa ala rabbina tawakkalna', en:'In Allah’s name we enter and leave, trusting our Lord.', hi:'Allah ke naam se dakhil hue aur apne Rab par bharosa kiya.', ur:'اللہ کے نام سے داخل ہوئے اور اپنے رب پر بھروسہ کیا۔' },
+    { icon:'travel', cat:'Safar Ki Dua', title:'Journey / Travel (Sawari par)', ar:'سُبْحَانَ الَّذِيْ سَخَّرَ لَنَا هٰذَا وَمَا كُنَّا لَهُ مُقْرِنِيْنَ وَإِنَّا إِلٰى رَبِّنَا لَمُنْقَلِبُوْنَ', tr:'Subhanal ladhi sakh-khara lana hadha wa ma kunna lahu muqrinin wa inna ila rabbina lamunqalibun', en:'Glory to Him who gave us this transport; truly we return to our Lord.', hi:'Paak hai woh zaat jisne yeh sawari humare bas mein di.', ur:'پاک ہے وہ ذات جس نے یہ سواری ہمارے قابو میں دی۔' },
+    { icon:'masjid', cat:'Masjid Aana', title:'Entering Masjid (Masjid dakhil hote)', ar:'اللّٰهُمَّ افْتَحْ لِيْ أَبْوَابَ رَحْمَتِكَ', tr:'Allahummaf-tah li abwaba rahmatik', en:'O Allah, open the doors of Your mercy for me.', hi:'Aye Allah, Apni rehmat ke darwaze mere liye khol de.', ur:'اے اللہ! میرے لیے اپنی رحمت کے دروازے کھول دے۔' },
+    { icon:'masjid', cat:'Masjid Se Nikalna', title:'Leaving Masjid (Masjid se nikalte)', ar:'اللّٰهُمَّ إِنِّيْ أَسْأَلُكَ مِنْ فَضْلِكَ', tr:'Allahumma inni as-aluka min fadlik', en:'O Allah, I ask You for Your grace.', hi:'Aye Allah, main Tujhse Tere fazl ka sawaal karta hoon.', ur:'اے اللہ! میں تجھ سے تیرے فضل کا سوال کرتا ہوں۔' },
+    { icon:'book', cat:'Padhai / Ilm', title:'For Knowledge (Ilm ki dua)', ar:'رَبِّ زِدْنِيْ عِلْمًا', tr:'Rabbi zidni ilma', en:'My Lord, increase me in knowledge.', hi:'Aye mere Rab, mere ilm mein izafa farma.', ur:'اے میرے رب! میرے علم میں اضافہ فرما۔' },
+    { icon:'parents', cat:'Maa-Baap', title:'For Parents (Maa-Baap ki dua)', ar:'رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِيْ صَغِيْرًا', tr:'Rabbir-hamhuma kama rabbayani saghira', en:'My Lord, have mercy on them as they raised me when small.', hi:'Aye mere Rab, un par rehm kar jaise unhone bachpan mein paala.', ur:'اے میرے رب! ان پر رحم فرما جیسے انہوں نے بچپن میں پالا۔' },
+    { icon:'help', cat:'Duniya-Aakhirat', title:'Rabbana Atina (Bhalai ki dua)', ar:'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ', tr:'Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina adhaban-nar', en:'Our Lord, grant us good in both worlds and protect us from the Fire.', hi:'Humein duniya aur aakhirat dono mein bhalai de aur aag se bacha.', ur:'ہمیں دنیا اور آخرت میں بھلائی دے اور آگ کے عذاب سے بچا۔' },
+    { icon:'book', cat:'Kaam Aasan', title:'Ease in Tasks (Kaam ki aasani)', ar:'رَبِّ اشْرَحْ لِيْ صَدْرِيْ وَيَسِّرْ لِيْ أَمْرِيْ', tr:'Rabbish-rah li sadri wa yassir li amri', en:'My Lord, expand my chest and make my task easy.', hi:'Aye mere Rab, mera seena khol de aur kaam aasaan kar.', ur:'اے میرے رب! میرا سینہ کھول دے اور کام آسان فرما۔' },
+    { icon:'help', cat:'Maafi Ki Dua', title:'Seeking Forgiveness (Astaghfirullah)', ar:'أَسْتَغْفِرُ اللّٰهَ الْعَظِيْمَ', tr:'Astaghfirullahal Azeem', en:'I ask forgiveness from Allah, the Supreme.', hi:'Main azmat wale Allah se maafi maangta hoon.', ur:'میں عظمت والے اللہ سے معافی مانگتا ہوں۔' },
+    { icon:'help', cat:'Pareshani Mein', title:'During Difficulty (Mushkil waqt)', ar:'حَسْبُنَا اللّٰهُ وَنِعْمَ الْوَكِيْلُ', tr:'Hasbunallahu wa ni-mal wakeel', en:'Allah is sufficient for us, and the best Guardian.', hi:'Allah hamare liye kaafi hai aur wahi behtar kaarsaz hai.', ur:'اللہ ہمارے لیے کافی ہے اور وہ بہترین کارساز ہے۔' },
+    { icon:'heal', cat:'Beemari / Shifa', title:'Healing / Health (Shifa ki dua)', ar:'اللّٰهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَاسَ، اشْفِ وَأَنْتَ الشَّافِيْ', tr:'Allahumma rabban-nas adh-hibil bas, ishfi wa antash-shafi', en:'O Lord of mankind, remove hardship and heal; only You heal.', hi:'Takleef door kar de aur shifa de, Tu hi shifa dene wala hai.', ur:'تکلیف دور فرما اور شفا دے، تو ہی شفا دینے والا ہے۔' },
+    { icon:'help', cat:'Hidayat', title:'Steadfast Heart (Hidayat par qayam)', ar:'رَبَّنَا لَا تُزِغْ قُلُوْبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَّدُنْكَ رَحْمَةً', tr:'Rabbana la tuzigh qulubana ba-da idh hadaytana wa hab lana min ladunka rahmah', en:'Our Lord, keep our hearts firm after guiding us, and give mercy.', hi:'Hidayat ke baad hamare dilon ko seedha rakh aur rehmat ata farma.', ur:'ہدایت کے بعد ہمارے دلوں کو نہ پھیر اور رحمت عطا فرما۔' },
+    { icon:'heal', cat:'Chheenk Aane Par', title:'After Sneezing', ar:'الْحَمْدُ لِلّٰهِ', tr:'Alhamdulillah', en:'All praise belongs to Allah.', hi:'Sab tareef Allah ke liye hai.', ur:'تمام تعریف اللہ کے لیے ہے۔' },
+    { icon:'help', cat:'Shukr Ki Dua', title:'Gratitude (Shukr ada karna)', ar:'الْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ', tr:'Alhamdulillahi rabbil alamin', en:'All praise belongs to Allah, Lord of all worlds.', hi:'Sab tareef Allah ki jo saare jahan ka Rab hai.', ur:'تمام تعریف اللہ کے لیے جو تمام جہانوں کا رب ہے۔' }
   ];
 
-  /* ---------- Data: 99 Widely Known Names of Prophet Muhammad ﷺ ---------- */
   const PROPHET_NAMES = [
     ['محمد','Muhammad','Praised One'],['أحمد','Ahmad','Most Praiseworthy'],['حامد','Hamid','One who Praises'],['محمود','Mahmud','Highly Praised'],['قاسم','Qasim','Distributor'],
     ['عاقب','Aqib','Last in Line'],['فاتح','Fatih','Opener'],['شاهد','Shahid','Witness'],['حاشر','Hashir','Gatherer'],['رشيد','Rashid','Rightly Guided'],
-    ['مشهود','Mashhud','Witnessed'],['بشير','Bashir','Bringer of Glad Tidings'],['نذير','Nadhir','Warner'],['داعي','Da\'i','Caller to Truth'],['مرسل','Mursal','Sent One'],
+    ['مشهود','Mashhud','Witnessed'],['بشير','Bashir','Glad Tidings'],['نذير','Nadhir','Warner'],['داعي','Dai','Caller to Truth'],['مرسل','Mursal','Sent One'],
     ['هادي','Hadi','Guide'],['مهدي','Mahdi','Guided One'],['ماحي','Mahi','Eraser of Falsehood'],['منجي','Munji','Deliverer'],['ناهي','Nahi','Forbidder of Wrong'],
     ['رسول','Rasul','Messenger'],['نبي','Nabi','Prophet'],['أمي','Ummi','Unlettered Prophet'],['تهامي','Tihami','Of Tihamah'],['هاشمي','Hashimi','Of Banu Hashim'],
-    ['أبطحي','Abtahi','Of Abtah'],['عزيز','Aziz','Noble & Honored'],['حريص','Haris','Deeply Caring'],['رؤوف','Ra\'uf','Gentle & Kind'],['رحيم','Rahim','Merciful'],
+    ['أبطحي','Abtahi','Of Abtah'],['عزيز','Aziz','Noble'],['حريص','Haris','Deeply Caring'],['رؤوف','Rauf','Gentle & Kind'],['رحيم','Rahim','Merciful'],
     ['مجتبى','Mujtaba','Chosen'],['مرتضى','Murtada','Pleased With'],['مصطفى','Mustafa','Selected'],['أولى','Awla','Most Worthy'],['مزمل','Muzzammil','Enwrapped'],
-    ['مدثر','Muddaththir','Cloaked'],['ولي','Wali','Guardian & Friend'],['متين','Matin','Steadfast'],['مصدق','Musaddiq','Confirmer of Truth'],['طيب','Tayyib','Pure & Good'],
-    ['ناصر','Nasir','Helper'],['منصور','Mansur','Aided with Victory'],['مصباح','Misbah','Lamp of Light'],['آمر','Amir','Enjoiner of Good'],['حجازي','Hijazi','From Hijaz'],
-    ['قرشي','Qurayshi','Of Quraysh'],['نبي التوبة','Nabi al-Tawbah','Prophet of Repentance'],['حافظ','Hafiz','Preserver'],['كامل','Kamil','Complete in Character'],['صادق','Sadiq','Truthful'],
+    ['مدثر','Muddaththir','Cloaked'],['ولي','Wali','Guardian'],['متين','Matin','Steadfast'],['مصدق','Musaddiq','Confirmer'],['طيب','Tayyib','Pure & Good'],
+    ['ناصر','Nasir','Helper'],['منصور','Mansur','Victorious'],['مصباح','Misbah','Lamp of Light'],['آمر','Amir','Enjoiner of Good'],['حجازي','Hijazi','From Hijaz'],
+    ['قرشي','Qurayshi','Of Quraysh'],['نبي التوبة','Nabi al-Tawbah','Prophet of Repentance'],['حافظ','Hafiz','Preserver'],['كامل','Kamil','Complete'],['صادق','Sadiq','Truthful'],
     ['أمين','Amin','Trustworthy'],['عبد الله','Abdullah','Servant of Allah'],['حبيب الله','Habibullah','Beloved of Allah'],['صفي الله','Safiyullah','Chosen of Allah'],['خاتم الأنبياء','Khatam al-Anbiya','Seal of Prophets'],
     ['خاتم الرسل','Khatam al-Rusul','Seal of Messengers'],['رسول الرحمة','Rasul al-Rahmah','Messenger of Mercy'],['رحمة للعالمين','Rahmatan lil-Alamin','Mercy to Worlds'],['حسيب','Hasib','Honored'],['مجيب','Mujib','Responsive'],
-    ['شكور','Shakur','Most Grateful'],['مقتصد','Muqtasid','Balanced'],['قوي','Qawi','Strong'],['حفي','Hafi','Welcoming'],['مأمون','Ma\'mun','Trusted'],
-    ['معلوم','Ma\'lum','Well-Known'],['مبين','Mubin','Clear'],['مطيع','Muti\'','Obedient'],['كريم','Karim','Generous'],['حكيم','Hakim','Wise'],
-    ['سيد','Sayyid','Leader'],['سراج منير','Siraj Munir','Shining Lamp'],['مكرم','Mukarram','Honored'],['مبشر','Mubashshir','Giver of Good News'],['مزكي','Muzakki','Purifier'],
+    ['شكور','Shakur','Most Grateful'],['مقتصد','Muqtasid','Balanced'],['قوي','Qawi','Strong'],['حفي','Hafi','Welcoming'],['مأمون','Mamun','Trusted'],
+    ['معلوم','Malum','Well-Known'],['مبين','Mubin','Clear'],['مطيع','Muti','Obedient'],['كريم','Karim','Generous'],['حكيم','Hakim','Wise'],
+    ['سيد','Sayyid','Leader'],['سراج منير','Siraj Munir','Shining Lamp'],['مكرم','Mukarram','Honored'],['مبشر','Mubashshir','Good News Giver'],['مزكي','Muzakki','Purifier'],
     ['مكي','Makki','From Makkah'],['مدني','Madani','From Madinah'],['عربي','Arabi','Arabian'],['متوكل','Mutawakkil','Reliant on Allah'],['قريب','Qarib','Near & Accessible'],
-    ['شفيع','Shafi\'','Intercessor'],['متواضع','Mutawadi\'','Humble'],['صابر','Sabir','Patient'],['عادل','Adil','Just'],['معلم','Mu\'allim','Teacher'],
-    ['برهان','Burhan','Clear Proof'],['مبارك','Mubarak','Blessed'],['مختار','Mukhtar','Chosen'],['مؤمن','Mu\'min','Believer'],['متبوع','Matbu\'','Followed'],
-    ['معصوم','Ma\'sum','Protected'],['مقتدى','Muqtada','Role Model'],['إمام المتقين','Imam al-Muttaqin','Leader of Righteous'],['سيد المرسلين','Sayyid al-Mursalin','Chief of Messengers'],['قائد الغر','Qa\'id al-Ghurr','Leader of the Radiant'],
-    ['صاحب المقام','Sahib al-Maqam','Of Praised Station'],['صاحب الكوثر','Sahib al-Kawthar','Granted Al-Kawthar'],['صاحب الشفاعة','Sahib al-Shafa\'ah','Holder of Intercession'],['نبي الرحمة','Nabi al-Rahmah','Prophet of Mercy']
+    ['شفيع','Shafi','Intercessor'],['متواضع','Mutawadi','Humble'],['صابر','Sabir','Patient'],['عادل','Adil','Just'],['معلم','Muallim','Teacher'],
+    ['برهان','Burhan','Clear Proof'],['مبارك','Mubarak','Blessed'],['مختار','Mukhtar','Chosen'],['مؤمن','Mumin','Believer'],['متبوع','Matbu','Followed'],
+    ['معصوم','Masum','Protected'],['مقتدى','Muqtada','Role Model'],['إمام المتقين','Imam al-Muttaqin','Leader of Righteous'],['سيد المرسلين','Sayyid al-Mursalin','Chief of Messengers'],['قائد الغر','Qaid al-Ghurr','Leader of Radiant'],
+    ['صاحب المقام','Sahib al-Maqam','Of Praised Station'],['صاحب الكوثر','Sahib al-Kawthar','Granted Al-Kawthar'],['صاحب الشفاعة','Sahib al-Shafaah','Holder of Intercession'],['نبي الرحمة','Nabi al-Rahmah','Prophet of Mercy']
   ];
+
+  const PARA_NAMES = [
+    'Alif Lam Meem','Sayaqool','Tilkal Rusul','Lan Tana Loo','Wal Mohsanat','La Yuhibbullah','Wa Iza Samiu','Wa Lau Annana','Qalal Malao','Wa A-lamu',
+    'Yatazeroon','Wa Mamin Daabbah','Wa Ma Ubrioo','Rubama','Subhanallazi','Qal Alam','Iqtarabo','Qadd Aflaha','Wa Qalallazina','A-man Khalaqa',
+    'Utlu Ma Oohi','Wa Manyaqnut','Wa Mali','Faman Azlam','Elahe Yuruddo','Ha-Meem','Qala Fama Khatbukum','Qadd Sami Allah','Tabarakallazi','Amma'
+  ];
+
+  /* Multi-language search aliases (Hindi/Urdu/Hinglish -> Surah number) */
+  const SEARCH_ALIAS = {
+    'फातिहा':1,'فاتحہ':1,'fatiha':1,'alhamd':1,
+    'बकरा':2,'بقرہ':2,'bakra':2,'baqara':2,'kursi':2,
+    'इमरान':3,'عمران':3,'imran':3,
+    'निसा':4,'نساء':4,'nisa':4,
+    'मायदा':5,'مائدہ':5,'maida':5,
+    'अनआम':6,'انعام':6,'anam':6,
+    'तौबा':9,'توبہ':9,'tauba':9,
+    'यूसुफ':12,'یوسف':12,'yusuf':12,
+    'कहफ':18,'کہف':18,'kahaf':18,'kahf':18,
+    'मरियम':19,'مریم':19,'maryam':19,
+    'यासीन':36,'یاسین':36,'yaseen':36,'yasin':36,
+    'रहमान':55,'رحمن':55,'rehman':55,'rahman':55,
+    'वाकिया':56,'واقعہ':56,'waqia':56,
+    'मुल्क':67,'ملک':67,'mulk':67,'tabarak':67,
+    'मुज़म्मिल':73,'مزمل':73,'muzammil':73,
+    'कद्र':97,'قدر':97,'qadr':97,
+    'कौसर':108,'کوثر':108,'kausar':108,'kawthar':108,
+    'काफिरून':109,'کافرون':109,'kafirun':109,
+    'इखलास':112,'اخلاص':112,'qulhu':112,'ikhlas':112,
+    'फलक':113,'فلق':113,'falaq':113,
+    'नास':114,'ناس':114,'naas':114,'nas':114
+  };
 
   const ZIKR_LIST = [
-    { ar: 'سُبْحَانَ اللّٰهِ', en: 'SubhanAllah' },
-    { ar: 'الْحَمْدُ لِلّٰهِ', en: 'Alhamdulillah' },
-    { ar: 'اللّٰهُ أَكْبَرُ', en: 'Allahu Akbar' },
-    { ar: 'أَسْتَغْفِرُ اللّٰهَ', en: 'Astaghfirullah' },
-    { ar: 'لَا إِلٰهَ إِلَّا اللّٰهُ', en: 'La ilaha illallah' },
-    { ar: 'اللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ', en: 'Durood Shareef' }
+    { ar:'سُبْحَانَ اللّٰهِ', en:'SubhanAllah' },
+    { ar:'الْحَمْدُ لِلّٰهِ', en:'Alhamdulillah' },
+    { ar:'اللّٰهُ أَكْبَرُ', en:'Allahu Akbar' },
+    { ar:'أَسْتَغْفِرُ اللّٰهَ', en:'Astaghfirullah' },
+    { ar:'لَا إِلٰهَ إِلَّا اللّٰهُ', en:'La ilaha illallah' },
+    { ar:'اللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ', en:'Allahumma salli ala Muhammad' }
   ];
 
-  function meaningText(item) {
-    if (prefs.lang === 'hi') return `<div style="font-size:14px;margin-top:6px;">${esc(item.hi)}</div>`;
-    if (prefs.lang === 'ur') return `<div class="ur" style="font-size:16px;margin-top:6px;">${esc(item.ur)}</div>`;
-    if (prefs.lang === 'ar') return `<div class="ar" style="font-size:16px;margin-top:6px;font-weight:400;">${esc(item.ar)}</div>`;
-    return `<div style="font-size:14px;margin-top:6px;">${esc(item.en)}</div>`;
+  function meaningHtml(item) {
+    if (prefs.lang === 'hi') return `<div style="font-size:14px;margin-top:5px;">${esc(item.hi)}</div>`;
+    if (prefs.lang === 'ur') return `<div class="ur" style="font-size:16px;margin-top:5px;">${esc(item.ur)}</div>`;
+    if (prefs.lang === 'ar') return `<div class="ar" style="font-size:16px;margin-top:5px;font-weight:400;">${esc(item.ar)}</div>`;
+    return `<div style="font-size:14px;margin-top:5px;">${esc(item.en)}</div>`;
   }
-
   function meaningRaw(item) {
     if (prefs.lang === 'hi') return item.hi || item.en;
     if (prefs.lang === 'ur') return item.ur || item.en;
@@ -1103,37 +1551,73 @@
     return item.en;
   }
 
+  /* ---------- Render Duas, Kalimas, Names, Paras ---------- */
   function renderDuas() {
     const q = ($('duaSearch').value || '').toLowerCase().trim();
     const list = DUAS.filter(d => !q || (d.title + d.cat + d.en + d.hi + d.tr).toLowerCase().includes(q));
-    $('duaList').innerHTML = list.map(d => `
-      <div class="card">
-        <div style="font-size:11px;font-weight:800;color:var(--accent);">${esc(d.cat)}</div>
-        <div style="font-size:15px;font-weight:700;margin:2px 0 8px;">${esc(d.title)}</div>
-        <div class="ar" style="font-size:24px;color:var(--text);">${esc(d.ar)}</div>
-        <div style="font-size:12px;color:var(--muted);font-style:italic;margin-top:6px;">${esc(d.tr)}</div>
-        <div style="border-top:1px solid var(--border);margin-top:8px;color:var(--muted);">${meaningText(d)}</div>
+    $('duaList').innerHTML = list.map((d, idx) => `
+      <div class="card" id="dua-card-${idx}">
+        <div class="dua-head">
+          ${duaSvg(d.icon)}
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:11px;font-weight:800;color:var(--accent);">${esc(d.cat)}</div>
+            <div style="font-size:15px;font-weight:800;">${esc(d.title)}</div>
+          </div>
+        </div>
+        <div class="ar" style="font-size:23px;color:var(--text);">${esc(d.ar)}</div>
+        <div style="font-size:12px;color:var(--muted);font-style:italic;margin-top:5px;">${esc(d.tr)}</div>
+        <div style="border-top:1px solid var(--border);margin-top:7px;color:var(--muted);">${meaningHtml(d)}</div>
+        <div class="ayah-actions">
+          <button class="recite-btn" data-dspeak="${idx}">🔊 Suno</button>
+          <button class="recite-btn" data-dmic="${idx}">🎤 Check</button>
+        </div>
+        <div class="recite-feedback" id="df-${idx}"></div>
       </div>
     `).join('') || `<div class="loading-box">Koi dua nahi mili.</div>`;
+
+    $('duaList').querySelectorAll('[data-dspeak]').forEach(btn => {
+      btn.onclick = () => { const d = list[Number(btn.dataset.dspeak)]; speakArabic(d.ar, d.tr); };
+    });
+    $('duaList').querySelectorAll('[data-dmic]').forEach(btn => {
+      btn.onclick = () => {
+        const i = Number(btn.dataset.dmic);
+        quickCardMicCheck(list[i].ar, btn, $(`df-${i}`), $(`dua-card-${i}`));
+      };
+    });
   }
 
   function renderKalimas() {
-    $('kalimaList').innerHTML = KALIMAS.map(k => `
-      <div class="card">
+    $('kalimaList').innerHTML = KALIMAS.map((k, idx) => `
+      <div class="card" id="kal-card-${idx}">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
           <span class="ayah-badge">${k.num}</span>
           <strong style="font-size:15px;">${esc(k.title)}</strong>
         </div>
-        <div class="ar" style="font-size:24px;color:var(--text);">${esc(k.ar)}</div>
-        <div style="font-size:12px;color:var(--muted);font-style:italic;margin-top:8px;">${esc(k.tr)}</div>
-        <div style="border-top:1px solid var(--border);margin-top:8px;color:var(--muted);">${meaningText(k)}</div>
+        <div class="ar" style="font-size:23px;color:var(--text);">${esc(k.ar)}</div>
+        <div style="font-size:12px;color:var(--muted);font-style:italic;margin-top:7px;">${esc(k.tr)}</div>
+        <div style="border-top:1px solid var(--border);margin-top:7px;color:var(--muted);">${meaningHtml(k)}</div>
+        <div class="ayah-actions">
+          <button class="recite-btn" data-kspeak="${idx}">🔊 Suno</button>
+          <button class="recite-btn" data-kmic="${idx}">🎤 Check</button>
+        </div>
+        <div class="recite-feedback" id="kf-${idx}"></div>
       </div>
     `).join('');
+
+    $('kalimaList').querySelectorAll('[data-kspeak]').forEach(btn => {
+      btn.onclick = () => { const k = KALIMAS[Number(btn.dataset.kspeak)]; speakArabic(k.ar, k.tr); };
+    });
+    $('kalimaList').querySelectorAll('[data-kmic]').forEach(btn => {
+      btn.onclick = () => {
+        const i = Number(btn.dataset.kmic);
+        quickCardMicCheck(KALIMAS[i].ar, btn, $(`kf-${i}`), $(`kal-card-${i}`));
+      };
+    });
   }
 
   function renderNames() {
     const q = ($('nameSearch').value || '').toLowerCase().trim();
-    const rows = PROPHET_NAMES.map((n, i) => ({ num: i+1, ar: n[0], tr: n[1], en: n[2] }))
+    const rows = PROPHET_NAMES.map((n, i) => ({ num:i+1, ar:n[0], tr:n[1], en:n[2] }))
       .filter(n => !q || (n.tr + n.en + n.ar + n.num).toLowerCase().includes(q));
     $('namesGrid').innerHTML = rows.map(n => `
       <div class="name-card">
@@ -1141,65 +1625,84 @@
         <div class="name-ar ar">${esc(n.ar)}</div>
         <div class="name-tr">${esc(n.tr)}</div>
         <div class="name-mn">${esc(n.en)}</div>
+        <button class="recite-btn" data-nspeak="${n.num - 1}" style="width:100%;justify-content:center;">🔊 Suno</button>
       </div>
     `).join('');
+    $('namesGrid').querySelectorAll('[data-nspeak]').forEach(btn => {
+      btn.onclick = () => {
+        const n = PROPHET_NAMES[Number(btn.dataset.nspeak)];
+        speakArabic(n[0], n[1]);
+      };
+    });
   }
 
-  /* ---------- Tasbih (Blue < Target, Green == Target, Red > Target) ---------- */
+  function renderParas() {
+    $('paraGrid').innerHTML = PARA_NAMES.map((nm, i) => `
+      <div class="para-card" data-para="${i+1}">
+        <div class="para-num">PARA ${i+1} / 30</div>
+        <div class="para-name">${esc(nm)}</div>
+      </div>
+    `).join('');
+    $('paraGrid').querySelectorAll('.para-card').forEach(el => {
+      el.onclick = () => openPara(Number(el.dataset.para));
+    });
+  }
+
+  /* ---------- Tasbih (Blue < Target, Green == Target, Red > Target + Sounds) ---------- */
   function renderTasbih() {
     const c = prefs.tasbihCount;
     const t = Math.max(1, Number(prefs.tasbihTarget) || 85);
     $('tasbihCount').textContent = c;
     $('tasbihTargetShow').textContent = t;
     $('customTarget').value = t;
-    const ring = $('tasbihBtn');
-    const st = $('tasbihStatus');
+    const ring = $('tasbihBtn'), st = $('tasbihStatus');
     ring.classList.remove('state-blue', 'state-green', 'state-red');
     st.classList.remove('blue', 'green', 'red');
 
     if (c < t) {
-      ring.classList.add('state-blue');
-      st.classList.add('blue');
+      ring.classList.add('state-blue'); st.classList.add('blue');
       st.textContent = `🔵 Blue — ${t - c} bacha hai (Target: ${t})`;
     } else if (c === t) {
-      ring.classList.add('state-green');
-      st.classList.add('green');
-      st.textContent = `🟢 Green — MashaAllah! Target ${t} poora ho gaya`;
+      ring.classList.add('state-green'); st.classList.add('green');
+      st.textContent = `🟢 Green — MashaAllah! Target ${t} poora`;
     } else {
-      ring.classList.add('state-red');
-      st.classList.add('red');
-      st.textContent = `🔴 Red — Target ${t} se +${c - t} aage nikal gaye`;
+      ring.classList.add('state-red'); st.classList.add('red');
+      st.textContent = `🔴 Red — Target ${t} se +${c - t} aage`;
     }
-
     const z = ZIKR_LIST[prefs.zikrIndex] || ZIKR_LIST[0];
     $('tasbihZikrAr').textContent = z.ar;
     $('tasbihZikrEn').textContent = z.en;
-
     $('zikrPresets').innerHTML = ZIKR_LIST.map((item, i) =>
       `<button class="chip ${i === prefs.zikrIndex ? 'active' : ''}" data-zi="${i}">${esc(item.en)}</button>`
     ).join('');
     $('zikrPresets').querySelectorAll('.chip').forEach(b => b.onclick = () => {
-      prefs.zikrIndex = Number(b.dataset.zi);
-      savePrefs(); renderTasbih();
+      prefs.zikrIndex = Number(b.dataset.zi); savePrefs(); renderTasbih();
     });
-
     document.querySelectorAll('#tab-tasbih [data-target]').forEach(ch => {
       ch.classList.toggle('active', Number(ch.dataset.target) === t);
     });
   }
-
   $('tasbihBtn').onclick = () => {
     prefs.tasbihCount += 1;
     savePrefs();
     renderTasbih();
-    if (navigator.vibrate) {
-      if (prefs.tasbihCount === prefs.tasbihTarget) navigator.vibrate([80, 60, 120]);
-      else if (prefs.tasbihCount > prefs.tasbihTarget) navigator.vibrate([40, 40, 40]);
-      else navigator.vibrate(18);
+    if (prefs.tasbihCount === prefs.tasbihTarget) {
+      playChime('target');
+      if (navigator.vibrate) navigator.vibrate([80, 60, 120]);
+    } else if (prefs.tasbihCount > prefs.tasbihTarget) {
+      playChime('over');
+      if (navigator.vibrate) navigator.vibrate([40, 40, 40]);
+    } else {
+      playChime('tap');
+      if (navigator.vibrate) navigator.vibrate(15);
     }
   };
+  $('tasbihSpeakBtn').onclick = () => {
+    const z = ZIKR_LIST[prefs.zikrIndex] || ZIKR_LIST[0];
+    speakArabic(z.ar, z.en);
+  };
   $('tasbihUndoBtn').onclick = () => {
-    if (prefs.tasbihCount > 0) { prefs.tasbihCount -= 1; savePrefs(); renderTasbih(); }
+    if (prefs.tasbihCount > 0) { prefs.tasbihCount -= 1; playChime('tap'); savePrefs(); renderTasbih(); }
   };
   $('tasbihResetBtn').onclick = () => {
     if (confirm('Tasbih count 0 karna hai?')) { prefs.tasbihCount = 0; savePrefs(); renderTasbih(); }
@@ -1208,8 +1711,104 @@
     ch.onclick = () => { prefs.tasbihTarget = Number(ch.dataset.target); savePrefs(); renderTasbih(); };
   });
   $('customTarget').onchange = () => {
-    const v = Math.max(1, parseInt($('customTarget').value, 10) || 85);
-    prefs.tasbihTarget = v; savePrefs(); renderTasbih();
+    prefs.tasbihTarget = Math.max(1, parseInt($('customTarget').value, 10) || 85);
+    savePrefs(); renderTasbih();
+  };
+
+  /* ---------- Naat Library (IndexedDB + Audio Player + Ambient Tone) ---------- */
+  let naatItems = [];
+  let naatIdx = -1;
+  let naatBlobUrl = null;
+
+  async function refreshNaatUI() {
+    naatItems = await naatAll();
+    naatItems.sort((a, b) => (a.addedAt || 0) - (b.addedAt || 0));
+    $('naatCountLabel').textContent = naatItems.length;
+    if (!naatItems.length) {
+      $('naatList').innerHTML = `<div class="note" style="text-align:center;">Abhi koi Naat add nahi hui hai. Upar <strong>Add Karo</strong> dabao aur phone se apni MP3/M4A files chuno.</div>`;
+      return;
+    }
+    $('naatList').innerHTML = naatItems.map((it, i) => `
+      <div class="naat-item ${i === naatIdx ? 'playing' : ''}">
+        <button class="btn btn-sm" data-nplay="${i}">${i === naatIdx && !naatAudio.paused ? '⏸' : '▶'}</button>
+        <div class="naat-title">${i + 1}. ${esc(it.name)}</div>
+        <button class="btn btn-outline btn-sm" data-ndel="${esc(it.id)}" aria-label="Delete">🗑</button>
+      </div>
+    `).join('');
+    $('naatList').querySelectorAll('[data-nplay]').forEach(b => b.onclick = () => playNaat(Number(b.dataset.nplay)));
+    $('naatList').querySelectorAll('[data-ndel]').forEach(b => b.onclick = async () => {
+      if (!confirm('Yeh audio hatani hai?')) return;
+      await naatDel(b.dataset.ndel);
+      if (naatItems[naatIdx] && naatItems[naatIdx].id === b.dataset.ndel) {
+        naatAudio.pause(); naatIdx = -1; $('naatNowPlaying').style.display = 'none';
+      }
+      refreshNaatUI();
+    });
+  }
+
+  function playNaat(i) {
+    if (!naatItems[i]) return;
+    if (i === naatIdx && naatAudio.src) {
+      if (naatAudio.paused) naatAudio.play().catch(() => {});
+      else naatAudio.pause();
+      updateNaatNowBar();
+      refreshNaatUI();
+      return;
+    }
+    stopAmbient();
+    stopAudio();
+    stopSpeaking();
+    naatIdx = i;
+    if (naatBlobUrl) { try { URL.revokeObjectURL(naatBlobUrl); } catch {} }
+    naatBlobUrl = URL.createObjectURL(naatItems[i].blob);
+    naatAudio.src = naatBlobUrl;
+    naatAudio.volume = Math.min(1, Math.max(0, prefs.musicVol / 100));
+    naatAudio.play().catch(() => showToast('Play button ek baar aur dabao'));
+    updateNaatNowBar();
+    refreshNaatUI();
+  }
+
+  function updateNaatNowBar() {
+    if (naatIdx < 0 || !naatItems[naatIdx]) { $('naatNowPlaying').style.display = 'none'; return; }
+    $('naatNowPlaying').style.display = 'block';
+    $('naatNowTitle').textContent = `🎵 ${naatItems[naatIdx].name}`;
+    $('naatPlayPauseBtn').textContent = naatAudio.paused ? '▶ Play' : '⏸ Pause';
+  }
+  naatAudio.addEventListener('play', updateNaatNowBar);
+  naatAudio.addEventListener('pause', updateNaatNowBar);
+  naatAudio.addEventListener('ended', () => {
+    if (naatItems.length) playNaat((naatIdx + 1) % naatItems.length);
+  });
+
+  $('addNaatBtn').onclick = () => $('naatFileInput').click();
+  $('naatFileInput').onchange = async (e) => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    const current = await naatAll();
+    const room = Math.max(0, 50 - current.length);
+    if (room === 0) { showToast('50 Naat slots full hain — pehle kuch delete karo'); return; }
+    let added = 0;
+    for (const f of files.slice(0, room)) {
+      await naatPut({
+        id: 'n_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        name: f.name.replace(/\.[^.]+$/, ''),
+        blob: f,
+        addedAt: Date.now() + added
+      });
+      added++;
+    }
+    e.target.value = '';
+    showToast(`${added} audio file save ho gayi!`);
+    refreshNaatUI();
+  };
+  $('naatPlayPauseBtn').onclick = () => {
+    if (naatIdx >= 0) playNaat(naatIdx);
+  };
+  $('naatPrevBtn').onclick = () => { if (naatItems.length) playNaat((naatIdx - 1 + naatItems.length) % naatItems.length); };
+  $('naatNextBtn').onclick = () => { if (naatItems.length) playNaat((naatIdx + 1) % naatItems.length); };
+  $('ambientToggleBtn').onclick = () => {
+    if (ambientNodes) stopAmbient();
+    else { naatAudio.pause(); startAmbient(); }
   };
 
   /* ---------- Arabic Normalization & Smart Word Diff ---------- */
@@ -1225,7 +1824,6 @@
       .replace(/\s+/g, ' ')
       .trim();
   }
-
   function editDist(a, b) {
     const m = a.length, n = b.length;
     if (!m) return n;
@@ -1234,71 +1832,85 @@
     for (let i = 1; i <= m; i++) {
       const cur = [i];
       for (let j = 1; j <= n; j++) {
-        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-        cur[j] = Math.min(cur[j - 1] + 1, prev[j] + 1, prev[j - 1] + cost);
+        cur[j] = Math.min(cur[j-1]+1, prev[j]+1, prev[j-1]+(a[i-1]===b[j-1]?0:1));
       }
       prev = cur;
     }
     return prev[n];
   }
-
-  function tokenMatchScore(eNorm, sNorm) {
+  function tokenScore(eNorm, sNorm) {
     if (!eNorm || !sNorm) return 0;
     if (eNorm === sNorm) return 1;
-    const maxLen = Math.max(eNorm.length, sNorm.length);
-    if (maxLen <= 2) return eNorm === sNorm ? 1 : 0;
-    const ratio = 1 - (editDist(eNorm, sNorm) / maxLen);
-    if (ratio >= 0.78) return 0.9;
-    if (ratio >= 0.56) return 0.65;
-    return 0;
+    const mx = Math.max(eNorm.length, sNorm.length);
+    if (mx <= 2) return 0;
+    const ratio = 1 - editDist(eNorm, sNorm) / mx;
+    return ratio >= 0.76 ? 0.92 : ratio >= 0.54 ? 0.65 : 0;
   }
-
   function evaluateRecitation(expectedRaw, spokenText) {
     const rawTokens = String(expectedRaw || '').trim().split(/\s+/).filter(Boolean);
     const sPool = normAr(spokenText).split(' ').filter(Boolean);
     const items = [];
-    let checkCount = 0;
-    let totalScore = 0;
-
+    let count = 0, total = 0;
     for (const raw of rawTokens) {
       const eNorm = normAr(raw);
-      if (!eNorm) continue; // skip standalone stop markers
-      checkCount++;
-      let bestIdx = -1;
-      let bestScore = 0;
+      if (!eNorm) continue;
+      count++;
+      let bestIdx = -1, best = 0;
       for (let i = 0; i < sPool.length; i++) {
-        const sc = tokenMatchScore(eNorm, sPool[i]);
-        if (sc > bestScore) { bestScore = sc; bestIdx = i; }
+        const sc = tokenScore(eNorm, sPool[i]);
+        if (sc > best) { best = sc; bestIdx = i; }
         if (sc === 1) break;
       }
-      if (bestScore >= 0.65 && bestIdx !== -1) {
+      if (best >= 0.65 && bestIdx !== -1) {
         sPool.splice(bestIdx, 1);
-        totalScore += bestScore;
-        items.push({ raw, status: bestScore >= 0.9 ? 'ok' : 'warn' });
+        total += best;
+        items.push({ raw, status: best >= 0.9 ? 'ok' : 'warn' });
       } else {
         items.push({ raw, status: 'miss' });
       }
     }
-    const score = checkCount ? Math.min(100, Math.round((totalScore / checkCount) * 100)) : 0;
-    return { score, items };
+    return { score: count ? Math.min(100, Math.round((total / count) * 100)) : 0, items };
   }
 
-  /* ---------- Quran API & Reader (All 114 Surahs) ---------- */
+  function explainMicError(code) {
+    if (code === 'not-allowed' || code === 'service-not-allowed') {
+      return 'Mic permission band hai — Chrome address bar ke lock/site icon se Microphone ko "Allow" karo, phir try karo.';
+    }
+    if (code === 'no-speech') {
+      return 'Awaaz nahi sunayi di — phone ke mic ke paas thoda tez aur saaf bolo (ya Self-Check use karo).';
+    }
+    if (code === 'audio-capture') {
+      return 'Koi aur app mic use kar raha hai — baaki apps band karke dobara try karo.';
+    }
+    if (code === 'network') {
+      return 'Internet / Google Speech server busy hai — net check karo ya neeche "Self-Check" button se practice karo.';
+    }
+    if (code === 'language-not-supported') {
+      return 'Phone mein Arabic voice pack nahi mila — Google App Settings mein Arabic speech add karo ya Self-Check use karo.';
+    }
+    return `Mic error (${code || 'unknown'}) — Chrome update/net check karo ya Self-Check use karo.`;
+  }
+
+  /* ---------- Quran Reader (Surah 1–114 / Para 1–30 / Page 1–604) ---------- */
   let surahsMeta = [];
-  let activeSurahNum = null;
+  let readerKind = 'surah'; // 'surah' | 'para' | 'page'
+  let readerNum = 1;
   let activeAyahs = [];
   let activeAudioUrls = [];
   let playingIndex = -1;
   let isPlaying = false;
-  let audioMode = 'reader'; // 'reader' | 'test'
-  const audioEl = $('qariAudio');
+  let audioMode = 'reader';
 
   function showContinueBanner() {
-    const last = lsGet('altaqwa_last_read', null);
+    const last = lsGet('altaqwa_last_read_v3', null);
     if (last && last.num) {
       $('continueBox').style.display = 'block';
-      $('continueLabel').textContent = `${last.num}. ${last.name} (Ayah ${last.ayah || 1})`;
-      $('continueBtn').onclick = () => openSurah(last.num);
+      $('continueLabel').textContent = last.label;
+      $('continueBtn').onclick = () => {
+        if (last.kind === 'para') openPara(last.num);
+        else if (last.kind === 'page') openPage(last.num);
+        else openSurah(last.num);
+      };
     }
   }
 
@@ -1320,16 +1932,23 @@
       }
     } catch {
       if (!surahsMeta.length) {
-        $('surahList').innerHTML = `<div class="loading-box">114 Surahs load karne ke liye pehli baar internet ON karke refresh karo.<br><br><button class="btn btn-sm" onclick="location.reload()">Retry</button></div>`;
+        $('surahList').innerHTML = `<div class="loading-box">114 Surahs load karne ke liye net ON karke refresh karo.<br><br><button class="btn btn-sm" onclick="location.reload()">Retry</button></div>`;
       }
     }
   }
 
   function renderSurahList() {
-    const q = ($('surahSearch').value || '').toLowerCase().trim();
+    const qRaw = ($('surahSearch').value || '').trim();
+    const q = qRaw.toLowerCase();
+    const aliasHits = new Set();
+    for (const [k, num] of Object.entries(SEARCH_ALIAS)) {
+      if (q && (k.includes(qRaw) || k.includes(q) || q.includes(k))) aliasHits.add(num);
+    }
     const list = surahsMeta.filter(s =>
-      !q || String(s.number).includes(q) || s.englishName.toLowerCase().includes(q) ||
-      s.englishNameTranslation.toLowerCase().includes(q) || (s.name || '').includes(q)
+      !q || String(s.number).includes(q) || aliasHits.has(s.number) ||
+      s.englishName.toLowerCase().includes(q) ||
+      s.englishNameTranslation.toLowerCase().includes(q) ||
+      (s.name || '').includes(qRaw)
     );
     $('surahList').innerHTML = list.map(s => `
       <div class="surah-item" data-num="${s.number}">
@@ -1340,7 +1959,7 @@
         </div>
         <div class="surah-ar ar">${esc(s.name)}</div>
       </div>
-    `).join('') || `<div class="loading-box">Surah nahi mili.</div>`;
+    `).join('') || `<div class="loading-box">Koi Surah nahi mili — English, number, यासीन, ya یاسین likho.</div>`;
 
     $('surahList').querySelectorAll('.surah-item').forEach(el => {
       el.onclick = () => openSurah(Number(el.dataset.num));
@@ -1350,8 +1969,8 @@
   async function resolveMeaningEdition(lang) {
     let ed = EDITION_MAP[lang] || 'en.pickthall';
     try {
-      const test = await fetch(`https://api.alquran.cloud/v1/surah/1/${ed}`);
-      if (test.ok) return ed;
+      const t = await fetch(`https://api.alquran.cloud/v1/surah/1/${ed}`);
+      if (t.ok) return ed;
     } catch {}
     try {
       const type = lang === 'ar' ? 'tafsir' : 'translation';
@@ -1366,58 +1985,110 @@
   }
 
   async function fetchSurahData(num, lang) {
-    const cacheKey = `surah_${num}_${lang}`;
-    const cached = await idbGet(cacheKey);
+    const key = `surah_${num}_${lang}`;
+    const cached = await idbGet(key);
     if (cached && cached.ar && cached.ar.length) return cached;
-
     const ed = await resolveMeaningEdition(lang);
     const r = await fetch(`https://api.alquran.cloud/v1/surah/${num}/editions/quran-uthmani,${ed}`);
     const j = await r.json();
-    if (!j || j.status !== 'OK' || !Array.isArray(j.data) || j.data.length < 2) {
-      throw new Error('Could not load Surah');
-    }
-    const arData = j.data[0];
-    const mnData = j.data[1];
+    if (!j || j.status !== 'OK' || !Array.isArray(j.data) || j.data.length < 2) throw new Error('Load error');
     const pack = {
-      meta: {
-        number: arData.number,
-        name: arData.name,
-        englishName: arData.englishName,
-        revelationType: arData.revelationType,
-        numberOfAyahs: arData.numberOfAyahs
-      },
-      ar: arData.ayahs.map(a => ({ n: a.numberInSurah, text: a.text })),
-      mn: mnData.ayahs.map(a => ({ n: a.numberInSurah, text: a.text })),
-      edition: ed
+      meta: { number: j.data[0].number, name: j.data[0].name, englishName: j.data[0].englishName, revelationType: j.data[0].revelationType, numberOfAyahs: j.data[0].numberOfAyahs },
+      ar: j.data[0].ayahs.map(a => ({ n: a.numberInSurah, text: a.text, sNum: num, sName: j.data[0].englishName })),
+      mn: j.data[1].ayahs.map(a => ({ n: a.numberInSurah, text: a.text }))
     };
-    await idbSet(cacheKey, pack);
+    await idbSet(key, pack);
+    return pack;
+  }
+
+  async function fetchCollection(kind, num, lang) {
+    const key = `${kind}_${num}_${lang}`;
+    const cached = await idbGet(key);
+    if (cached && cached.ar && cached.ar.length) return cached;
+    const ed = await resolveMeaningEdition(lang);
+    const base = kind === 'para' ? 'juz' : 'page';
+    const [rAr, rMn] = await Promise.all([
+      fetch(`https://api.alquran.cloud/v1/${base}/${num}/quran-uthmani`),
+      fetch(`https://api.alquran.cloud/v1/${base}/${num}/${ed}`)
+    ]);
+    const jAr = await rAr.json();
+    const jMn = await rMn.json();
+    if (!jAr || jAr.status !== 'OK' || !jMn || jMn.status !== 'OK') throw new Error('Load error');
+    const pack = {
+      ar: jAr.data.ayahs.map(a => ({
+        n: a.numberInSurah, text: a.text,
+        sNum: a.surah ? a.surah.number : 0,
+        sName: a.surah ? a.surah.englishName : ''
+      })),
+      mn: jMn.data.ayahs.map(a => ({ n: a.numberInSurah, text: a.text }))
+    };
+    await idbSet(key, pack);
     return pack;
   }
 
   function stripBismillahOnAyah1(surahNum, ayahNum, text) {
     if (surahNum === 1 || surahNum === 9 || ayahNum !== 1) return text;
     const tokens = String(text || '').trim().split(/\s+/);
-    if (tokens.length > 4) {
-      const head = normAr(tokens.slice(0, 4).join(' '));
-      if (head === 'بسم الله الرحمن الرحيم') {
-        return tokens.slice(4).join(' ').trim() || text;
-      }
+    if (tokens.length > 4 && normAr(tokens.slice(0, 4).join(' ')) === 'بسم الله الرحمن الرحيم') {
+      return tokens.slice(4).join(' ').trim() || text;
     }
     return text;
   }
 
+  function renderReaderCards(arArr, mnArr, showSurahHeader) {
+    const mnClass = (prefs.lang === 'ur' || prefs.lang === 'ar') ? (prefs.lang === 'ur' ? 'ur' : 'ar') : '';
+    let lastSurah = -1;
+    $('ayahContainer').innerHTML = arArr.map((a, idx) => {
+      const sChanged = showSurahHeader && a.sNum && a.sNum !== lastSurah;
+      if (sChanged) lastSurah = a.sNum;
+      const cleanAr = stripBismillahOnAyah1(a.sNum, a.n, a.text);
+      const mn = (mnArr[idx] && mnArr[idx].text) ? mnArr[idx].text : '';
+      return `
+        ${sChanged ? `<div class="mushaf-badge">📖 Surah ${a.sNum}: ${esc(a.sName)}</div>` : ''}
+        <div class="ayah-card" id="ayah-card-${idx}">
+          <div class="ayah-top">
+            <span class="ayah-badge">${a.n}</span>
+            <div class="ayah-ar ar">${esc(cleanAr)}</div>
+          </div>
+          <div class="ayah-meaning ${mnClass}" ${mnClass ? 'style="font-weight:400;"' : ''}>${esc(mn)}</div>
+          <div class="ayah-actions">
+            ${readerKind === 'surah' ? `<button class="recite-btn" data-play="${idx}">▶ Qari</button>` : ''}
+            <button class="recite-btn" data-speak="${idx}">🔊 Suno</button>
+            <button class="recite-btn" data-recite="${idx}">🎤 Check</button>
+          </div>
+          <div class="recite-feedback" id="rf-${idx}"></div>
+        </div>
+      `;
+    }).join('');
+
+    $('ayahContainer').querySelectorAll('[data-play]').forEach(b => b.onclick = () => playFromAyah(Number(b.dataset.play)));
+    $('ayahContainer').querySelectorAll('[data-speak]').forEach(b => b.onclick = () => {
+      const i = Number(b.dataset.speak);
+      const a = arArr[i];
+      speakArabic(stripBismillahOnAyah1(a.sNum, a.n, a.text), '');
+    });
+    $('ayahContainer').querySelectorAll('[data-recite]').forEach(b => b.onclick = () => {
+      const i = Number(b.dataset.recite);
+      const a = arArr[i];
+      quickCardMicCheck(stripBismillahOnAyah1(a.sNum, a.n, a.text), b, $(`rf-${i}`), $(`ayah-card-${i}`));
+    });
+    $('reciteFirstBtn').onclick = () => {
+      const first = $('ayahContainer').querySelector('[data-recite="0"]');
+      if (first) { $('ayah-card-0').scrollIntoView({ behavior:'smooth', block:'center' }); first.click(); }
+    };
+  }
+
   async function openSurah(num) {
     stopAudio();
-    activeSurahNum = num;
-    activeAudioUrls = [];
-    $('surahListView').style.display = 'none';
+    readerKind = 'surah'; readerNum = num; activeAudioUrls = [];
+    $('quranBrowseView').style.display = 'none';
     $('readerView').style.display = 'block';
     $('ayahContainer').innerHTML = `<div class="loading-box">Loading Surah ${num}...</div>`;
     $('playerBar').classList.add('show');
     $('playerSurahName').textContent = `Surah ${num}`;
     $('playerStatus').textContent = 'Center Play = Saudi Qari Audio';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-
+    $('readerNavHint').textContent = 'Surah Navigation';
+    window.scrollTo({ top: 0 });
     try {
       const pack = await fetchSurahData(num, prefs.lang);
       activeAyahs = pack.ar;
@@ -1426,54 +2097,99 @@
       $('readerMeta').textContent = `${pack.meta.numberOfAyahs} Ayahs • ${pack.meta.revelationType}`;
       $('playerSurahName').textContent = `${pack.meta.number}. ${pack.meta.englishName}`;
       $('bismillahBox').style.display = (num !== 1 && num !== 9) ? 'block' : 'none';
-
-      lsSet('altaqwa_last_read', { num: pack.meta.number, name: pack.meta.englishName, ayah: 1 });
+      lsSet('altaqwa_last_read_v3', { kind:'surah', num, label:`Surah ${num}. ${pack.meta.englishName}` });
       showContinueBanner();
-
-      const mnClass = (prefs.lang === 'ur' || prefs.lang === 'ar') ? (prefs.lang === 'ur' ? 'ur' : 'ar') : '';
-      $('ayahContainer').innerHTML = pack.ar.map((a, idx) => {
-        const cleanAr = stripBismillahOnAyah1(num, a.n, a.text);
-        const mn = (pack.mn[idx] && pack.mn[idx].text) ? pack.mn[idx].text : '';
-        return `
-          <div class="ayah-card" id="ayah-card-${idx}">
-            <div class="ayah-top">
-              <span class="ayah-badge">${a.n}</span>
-              <div class="ayah-ar ar">${esc(cleanAr)}</div>
-            </div>
-            <div class="ayah-meaning ${mnClass}" ${mnClass ? 'style="font-weight:400;"' : ''}>${esc(mn)}</div>
-            <div class="ayah-actions">
-              <button class="recite-btn" data-recite="${idx}">🎤 Bol Kar Check</button>
-              <button class="recite-btn" data-play="${idx}">▶ Suno (Qari)</button>
-            </div>
-            <div class="recite-feedback" id="rf-${idx}"></div>
-          </div>
-        `;
-      }).join('');
-
-      $('ayahContainer').querySelectorAll('[data-recite]').forEach(btn => {
-        btn.onclick = () => startSpeechCheck(Number(btn.dataset.recite), btn);
-      });
-      $('ayahContainer').querySelectorAll('[data-play]').forEach(btn => {
-        btn.onclick = () => playFromAyah(Number(btn.dataset.play));
-      });
-      $('reciteFirstBtn').onclick = () => {
-        const firstBtn = $('ayahContainer').querySelector('[data-recite="0"]');
-        if (firstBtn) { $('ayah-card-0').scrollIntoView({ behavior: 'smooth', block: 'center' }); startSpeechCheck(0, firstBtn); }
-      };
+      renderReaderCards(pack.ar, pack.mn, false);
     } catch {
-      $('ayahContainer').innerHTML = `<div class="loading-box">Surah load nahi ho payi — internet check karo ya Retry dabao.<br><br><button class="btn btn-sm" id="retrySurahBtn">Retry</button></div>`;
-      const rb = $('retrySurahBtn'); if (rb) rb.onclick = () => openSurah(num);
+      $('ayahContainer').innerHTML = `<div class="loading-box">Surah load nahi ho payi — internet check karo.<br><br><button class="btn btn-sm" id="retryBtn">Retry</button></div>`;
+      if ($('retryBtn')) $('retryBtn').onclick = () => openSurah(num);
+    }
+  }
+
+  async function openPara(num) {
+    stopAudio();
+    readerKind = 'para'; readerNum = num; activeAudioUrls = [];
+    $('quranBrowseView').style.display = 'none';
+    $('readerView').style.display = 'block';
+    $('playerBar').classList.remove('show');
+    $('bismillahBox').style.display = 'none';
+    $('readerTitleEn').textContent = `Para ${num} / 30`;
+    $('readerTitleAr').textContent = PARA_NAMES[num - 1] || '';
+    $('readerMeta').textContent = 'Loading Juz...';
+    $('readerNavHint').textContent = 'Para Navigation (1–30)';
+    $('ayahContainer').innerHTML = `<div class="loading-box">Loading Para ${num}...</div>`;
+    window.scrollTo({ top: 0 });
+    try {
+      const pack = await fetchCollection('para', num, prefs.lang);
+      activeAyahs = pack.ar;
+      $('readerMeta').textContent = `${pack.ar.length} Ayahs`;
+      lsSet('altaqwa_last_read_v3', { kind:'para', num, label:`Para ${num}: ${PARA_NAMES[num-1] || ''}` });
+      showContinueBanner();
+      renderReaderCards(pack.ar, pack.mn, true);
+    } catch {
+      $('ayahContainer').innerHTML = `<div class="loading-box">Para load nahi hua — internet check karo.</div>`;
+    }
+  }
+
+  async function openPage(num) {
+    const p = Math.min(604, Math.max(1, Number(num) || 1));
+    stopAudio();
+    readerKind = 'page'; readerNum = p; activeAudioUrls = [];
+    $('quranBrowseView').style.display = 'none';
+    $('readerView').style.display = 'block';
+    $('playerBar').classList.remove('show');
+    $('bismillahBox').style.display = 'none';
+    $('readerTitleEn').textContent = `Page ${p} / 604`;
+    $('readerTitleAr').textContent = `صفحة ${p}`;
+    $('readerMeta').textContent = 'Mushaf Panna';
+    $('readerNavHint').textContent = 'Panna Badlo (1–604)';
+    $('ayahContainer').innerHTML = `<div class="loading-box">Loading Page ${p}...</div>`;
+    window.scrollTo({ top: 0 });
+    try {
+      const pack = await fetchCollection('page', p, prefs.lang);
+      activeAyahs = pack.ar;
+      $('readerMeta').textContent = `${pack.ar.length} Ayahs`;
+      lsSet('altaqwa_last_read_v3', { kind:'page', num:p, label:`Quran Page ${p} / 604` });
+      showContinueBanner();
+      renderReaderCards(pack.ar, pack.mn, true);
+    } catch {
+      $('ayahContainer').innerHTML = `<div class="loading-box">Page load nahi hua — internet check karo.</div>`;
     }
   }
 
   $('backToListBtn').onclick = () => {
-    stopAudio();
+    stopAudio(); stopSpeaking();
     $('readerView').style.display = 'none';
-    $('surahListView').style.display = 'block';
+    $('quranBrowseView').style.display = 'block';
     $('playerBar').classList.remove('show');
   };
-  $('prevSurahBtn').onclick = () => { if (activeSurahNum > 1) openSurah(activeSurahNum - 1); };
-  $('nextSurahBtn').onclick = () => { if (activeSurahNum < 114) openSurah(activeSurahNum + 1); };
+  $('prevReaderBtn').onclick = () => {
+    if (readerNum <= 1) return;
+    if (readerKind === 'surah') openSurah(readerNum - 1);
+    else if (readerKind === 'para') openPara(readerNum - 1);
+    else openPage(readerNum - 1);
+  };
+  $('nextReaderBtn').onclick = () => {
+    const max = readerKind === 'surah' ? 114 : readerKind === 'para' ? 30 : 604;
+    if (readerNum >= max) return;
+    if (readerKind === 'surah') openSurah(readerNum + 1);
+    else if (readerKind === 'para') openPara(readerNum + 1);
+    else openPage(readerNum + 1);
+  };
+
+  /* Quran Sub-mode Switcher */
+  document.querySelectorAll('[data-qmode]').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('[data-qmode]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const m = btn.dataset.qmode;
+      $('qModeSurah').style.display = m === 'surah' ? 'block' : 'none';
+      $('qModePara').style.display = m === 'para' ? 'block' : 'none';
+      $('qModePage').style.display = m === 'page' ? 'block' : 'none';
+    };
+  });
+  $('pageJumpBtn').onclick = () => openPage($('pageJumpInput').value);
+  document.querySelectorAll('[data-page]').forEach(ch => ch.onclick = () => openPage(ch.dataset.page));
 
   /* ---------- Saudi Qari Audio Playback ---------- */
   async function ensureAudioUrls(surahNum) {
@@ -1485,160 +2201,162 @@
     }
     throw new Error('No audio');
   }
-
   function highlightAyah(idx) {
     document.querySelectorAll('.ayah-card.playing').forEach(el => el.classList.remove('playing'));
     if (idx >= 0) {
       const el = $(`ayah-card-${idx}`);
-      if (el) { el.classList.add('playing'); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      if (el) { el.classList.add('playing'); el.scrollIntoView({ behavior:'smooth', block:'center' }); }
     }
   }
-
   async function playFromAyah(idx) {
-    if (!activeSurahNum) return;
+    if (readerKind !== 'surah') return;
+    stopSpeaking(); naatAudio.pause(); stopAmbient();
     audioMode = 'reader';
     if (activeAudioUrls.length !== activeAyahs.length || !activeAudioUrls.length) {
       $('playerStatus').textContent = 'Loading Qari audio...';
-      try {
-        activeAudioUrls = await ensureAudioUrls(activeSurahNum);
-      } catch {
-        $('playerStatus').textContent = 'Audio load nahi hui (internet / Qari badlo)';
-        return;
-      }
+      try { activeAudioUrls = await ensureAudioUrls(readerNum); }
+      catch { $('playerStatus').textContent = 'Audio load nahi hui — internet check karo'; return; }
     }
     if (!activeAudioUrls[idx]) return;
-    playingIndex = idx;
-    isPlaying = true;
+    playingIndex = idx; isPlaying = true;
     $('centerPlayBtn').textContent = '⏸';
     $('playerStatus').textContent = `Playing Ayah ${idx + 1} / ${activeAyahs.length}`;
     highlightAyah(idx);
-    audioEl.src = activeAudioUrls[idx];
-    audioEl.play().catch(() => {
-      $('playerStatus').textContent = 'Tap Play again to start audio';
-      isPlaying = false;
-      $('centerPlayBtn').textContent = '▶';
+    qariAudio.volume = Math.min(1, Math.max(0, prefs.soundVol / 100));
+    qariAudio.src = activeAudioUrls[idx];
+    qariAudio.play().catch(() => {
+      $('playerStatus').textContent = 'Tap Play again';
+      isPlaying = false; $('centerPlayBtn').textContent = '▶';
     });
   }
-
   function stopAudio() {
-    audioEl.pause();
-    audioEl.currentTime = 0;
-    isPlaying = false;
-    playingIndex = -1;
+    qariAudio.pause(); qariAudio.currentTime = 0;
+    isPlaying = false; playingIndex = -1;
     $('centerPlayBtn').textContent = '▶';
     highlightAyah(-1);
-    if (activeSurahNum) $('playerStatus').textContent = 'Stopped';
   }
-
   $('centerPlayBtn').onclick = () => {
-    if (!activeSurahNum) return;
+    if (readerKind !== 'surah') return;
     if (isPlaying && audioMode === 'reader') {
-      audioEl.pause();
-      isPlaying = false;
-      $('centerPlayBtn').textContent = '▶';
+      qariAudio.pause(); isPlaying = false; $('centerPlayBtn').textContent = '▶';
       $('playerStatus').textContent = `Paused (Ayah ${playingIndex + 1})`;
-    } else if (playingIndex >= 0 && audioEl.src && audioMode === 'reader') {
-      audioEl.play().then(() => {
-        isPlaying = true;
-        $('centerPlayBtn').textContent = '⏸';
-        $('playerStatus').textContent = `Playing Ayah ${playingIndex + 1} / ${activeAyahs.length}`;
-      }).catch(() => playFromAyah(Math.max(0, playingIndex)));
+    } else if (playingIndex >= 0 && qariAudio.src && audioMode === 'reader') {
+      qariAudio.play().then(() => { isPlaying = true; $('centerPlayBtn').textContent = '⏸'; }).catch(() => playFromAyah(Math.max(0, playingIndex)));
     } else {
       playFromAyah(0);
     }
   };
   $('playerStopBtn').onclick = stopAudio;
-  audioEl.addEventListener('ended', () => {
+  qariAudio.addEventListener('ended', () => {
     if (audioMode === 'test') {
       isPlaying = false;
-      $('testQariNote').textContent = 'Qari audio khatam — ab Test Start daba kar bolo!';
+      $('testQariNote').textContent = '🔊 Sun liya! Ab Test Start daba kar bolo ya Self-Check karo.';
       return;
     }
     if (playingIndex + 1 < activeAudioUrls.length) playFromAyah(playingIndex + 1);
     else { stopAudio(); $('playerStatus').textContent = 'Surah poori sun li!'; }
   });
 
-  /* ---------- Reader Speech Check ---------- */
+  /* ---------- Fixed Card-Level SpeechRecognition (with ar-SA -> ar retry) ---------- */
   let activeRecog = null;
   function stopActiveRecog() {
     if (activeRecog) { try { activeRecog.stop(); } catch {} activeRecog = null; }
   }
 
-  function startSpeechCheck(idx, btn) {
+  function quickCardMicCheck(expectedAr, btn, fb, card, tryLang = 'ar-SA', didRetry = false) {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    const fb = $(`rf-${idx}`);
-    const card = $(`ayah-card-${idx}`);
     if (!SR) {
       fb.className = 'recite-feedback show red';
-      fb.textContent = 'Is browser mein Voice Check support nahi hai — Android Chrome mein kholo.';
+      fb.textContent = 'Is browser mein mic check support nahi hai — Android Chrome mein kholo.';
       return;
     }
-    stopActiveRecog();
-    stopAudio();
-
+    stopActiveRecog(); stopAudio(); stopSpeaking();
     const recog = new SR();
     activeRecog = recog;
-    recog.lang = 'ar-SA';
-    recog.interimResults = false;
-    recog.maxAlternatives = 1;
+    recog.lang = tryLang;
+    recog.continuous = false;
+    recog.interimResults = true;
+    recog.maxAlternatives = 3;
+
+    let bestText = '';
+    let gotAny = false;
+    let retrying = false;
 
     btn.className = 'recite-btn listening';
-    btn.textContent = '🎙 Sun raha hoon...';
+    btn.textContent = '🎙 Bolo...';
     fb.className = 'recite-feedback show blue';
-    fb.textContent = 'Ayah Arabic mein padho...';
+    fb.textContent = `Sun raha hoon (${tryLang})... Arabic mein bolo.`;
 
     recog.onresult = (e) => {
-      const heard = (e.results[0] && e.results[0][0] && e.results[0][0].transcript) || '';
-      const rawExpected = stripBismillahOnAyah1(activeSurahNum, activeAyahs[idx].n, activeAyahs[idx].text);
-      const res = evaluateRecitation(rawExpected, heard);
-      card.classList.remove('state-blue', 'state-green', 'state-red');
-
-      if (res.score >= 82) {
-        btn.className = 'recite-btn blue';
-        btn.textContent = `🔵 Sahi (${res.score}%)`;
-        card.classList.add('state-blue');
-        fb.className = 'recite-feedback show blue';
-        fb.textContent = `🔵 Blue — Bilkul sahi lag raha hai! (${res.score}%) • Suna: ${heard}`;
-      } else if (res.score >= 50) {
-        btn.className = 'recite-btn green';
-        btn.textContent = `🟢 Theek (${res.score}%)`;
-        card.classList.add('state-green');
-        fb.className = 'recite-feedback show green';
-        fb.textContent = `🟢 Green — Theek hai, thoda aur saaf padho (${res.score}%) • Suna: ${heard}`;
-      } else {
-        btn.className = 'recite-btn red';
-        btn.textContent = `🔴 Dobara (${res.score}%)`;
-        card.classList.add('state-red');
-        fb.className = 'recite-feedback show red';
-        fb.textContent = `🔴 Red — Match kam hai, dobara koshish karo (${res.score}%) • Suna: ${heard}`;
+      let alts = [];
+      for (let i = 0; i < e.results.length; i++) {
+        const resObj = e.results[i];
+        if (i === e.results.length - 1) {
+          for (let j = 0; j < resObj.length; j++) alts.push((resObj[j].transcript || '').trim());
+        } else {
+          const base = (resObj[0] && resObj[0].transcript) || '';
+          bestText = (base + ' ').trim();
+        }
+      }
+      const combined = alts.filter(Boolean).map(t => t);
+      if (combined.length) {
+        gotAny = true;
+        let top = combined[0], topScore = -1;
+        for (const cand of combined) {
+          const sc = evaluateRecitation(expectedAr, cand).score;
+          if (sc > topScore) { topScore = sc; top = cand; }
+        }
+        bestText = top;
+        fb.textContent = `Sun raha hoon: ${bestText}`;
       }
     };
     recog.onerror = (err) => {
+      if (err.error === 'language-not-supported' && !didRetry) {
+        retrying = true;
+        quickCardMicCheck(expectedAr, btn, fb, card, 'ar', true);
+        return;
+      }
+      if (err.error === 'aborted' && gotAny) return;
       btn.className = 'recite-btn red';
       btn.textContent = '🎤 Retry';
       fb.className = 'recite-feedback show red';
-      fb.textContent = `Mic error (${err.error}) — Mic permission aur internet check karo.`;
+      fb.textContent = explainMicError(err.error);
+      playChime('red');
     };
     recog.onend = () => {
+      if (retrying) return;
       activeRecog = null;
-      if (btn.classList.contains('listening')) {
-        btn.className = 'recite-btn';
-        btn.textContent = '🎤 Bol Kar Check';
+      if (gotAny && bestText) {
+        const res = evaluateRecitation(expectedAr, bestText);
+        card.classList.remove('state-blue', 'state-green', 'state-red');
+        if (res.score >= 80) {
+          btn.className = 'recite-btn blue'; btn.textContent = `🔵 Sahi (${res.score}%)`;
+          card.classList.add('state-blue'); fb.className = 'recite-feedback show blue';
+          fb.textContent = `🔵 Blue — Bilkul sahi! (${res.score}%) • Suna: ${bestText}`;
+          playChime('blue');
+        } else if (res.score >= 48) {
+          btn.className = 'recite-btn green'; btn.textContent = `🟢 Theek (${res.score}%)`;
+          card.classList.add('state-green'); fb.className = 'recite-feedback show green';
+          fb.textContent = `🟢 Green — Theek hai (${res.score}%) • Suna: ${bestText}`;
+          playChime('green');
+        } else {
+          btn.className = 'recite-btn red'; btn.textContent = `🔴 Dobara (${res.score}%)`;
+          card.classList.add('state-red'); fb.className = 'recite-feedback show red';
+          fb.textContent = `🔴 Red — Match kam hai (${res.score}%) • Suna: ${bestText}`;
+          playChime('red');
+        }
+      } else if (btn.classList.contains('listening')) {
+        btn.className = 'recite-btn'; btn.textContent = '🎤 Check';
       }
     };
-    try { recog.start(); } catch { btn.className = 'recite-btn'; btn.textContent = '🎤 Bol Kar Check'; }
+    try { recog.start(); } catch { btn.className = 'recite-btn'; btn.textContent = '🎤 Check'; }
   }
 
-  /* ---------- TEST SECTION (Quran / 6 Kalimas / Daily Duas) ---------- */
-  let testCat = 'quran';      // 'quran' | 'kalima' | 'dua'
-  let testMode = 'read';      // 'read' | 'memory'
-  let testSurahNum = 1;
-  let testSurahPack = null;
-  let testAudioCache = {};
-  let testItemIdx = 0;
-  let testHintShown = false;
-  let testTrShown = false;
-  let testCurrentExpected = '';
+  /* ---------- TEST TAB (Fixed Engine + Self-Check + Sound) ---------- */
+  let testCat = 'quran', testMode = 'read', testSurahNum = 1, testSurahPack = null;
+  let testAudioCache = {}, testItemIdx = 0, testHintShown = false, testTrShown = false;
+  let testCurrentExpected = '', testCurrentLatin = '';
+  let testRecog = null;
 
   function renderTestStats() {
     $('testScoreTotal').textContent = testStats.total;
@@ -1649,69 +2367,51 @@
 
   function populateTestSurahSelect() {
     const sel = $('testSurahSelect');
-    const prevVal = Number(sel.value) || testSurahNum || 1;
+    const prev = Number(sel.value) || testSurahNum || 1;
     if (surahsMeta.length === 114) {
-      sel.innerHTML = surahsMeta.map(s =>
-        `<option value="${s.number}">${s.number}. ${esc(s.englishName)} (${s.numberOfAyahs})</option>`
-      ).join('');
+      sel.innerHTML = surahsMeta.map(s => `<option value="${s.number}">${s.number}. ${esc(s.englishName)} (${s.numberOfAyahs})</option>`).join('');
     } else {
-      sel.innerHTML = `
-        <option value="1">1. Al-Fatihah (7)</option>
-        <option value="108">108. Al-Kawthar (3)</option>
-        <option value="112">112. Al-Ikhlas (4)</option>
-        <option value="113">113. Al-Falaq (5)</option>
-        <option value="114">114. An-Nas (6)</option>
-      `;
+      sel.innerHTML = `<option value="1">1. Al-Fatihah</option><option value="108">108. Al-Kawthar</option><option value="112">112. Al-Ikhlas</option><option value="113">113. Al-Falaq</option><option value="114">114. An-Nas</option>`;
     }
-    sel.value = String(prevVal);
+    sel.value = String(prev);
     if (!sel.value) sel.value = '1';
   }
 
   async function loadTestSurah(num) {
     testSurahNum = Number(num) || 1;
-    $('testArabicText').textContent = 'Loading Surah...';
-    $('testMeaningText').textContent = '';
-    $('testPromptLabel').textContent = `SURAH ${testSurahNum}`;
-    $('testPromptSub').textContent = 'Loading...';
+    $('testArabicText').textContent = 'Loading...';
     try {
       testSurahPack = await fetchSurahData(testSurahNum, prefs.lang);
       const sel = $('testItemSelect');
-      sel.innerHTML = testSurahPack.ar.map((a, i) =>
-        `<option value="${i}">Ayah ${a.n} / ${testSurahPack.ar.length}</option>`
-      ).join('');
+      sel.innerHTML = testSurahPack.ar.map((a, i) => `<option value="${i}">Ayah ${a.n} / ${testSurahPack.ar.length}</option>`).join('');
       if (testItemIdx >= testSurahPack.ar.length) testItemIdx = 0;
       sel.value = String(testItemIdx);
       renderTestPrompt();
     } catch {
       testSurahPack = null;
       $('testArabicText').textContent = 'Internet ON karke Surah load karo.';
-      $('testPromptSub').textContent = 'Load Error';
+      $('testPromptSub').textContent = 'Offline / Error';
     }
   }
 
-  function populateTestItemsForNonQuran() {
+  function populateNonQuranTestItems() {
     const sel = $('testItemSelect');
-    if (testCat === 'kalima') {
-      sel.innerHTML = KALIMAS.map((k, i) => `<option value="${i}">${k.num}. ${esc(k.title)}</option>`).join('');
-    } else {
-      sel.innerHTML = DUAS.map((d, i) => `<option value="${i}">${i + 1}. ${esc(d.title)}</option>`).join('');
-    }
-    const max = testCat === 'kalima' ? KALIMAS.length : DUAS.length;
+    if (testCat === 'kalima') sel.innerHTML = KALIMAS.map((k, i) => `<option value="${i}">${k.num}. ${esc(k.title)}</option>`).join('');
+    else if (testCat === 'dua') sel.innerHTML = DUAS.map((d, i) => `<option value="${i}">${i+1}. ${esc(d.title)}</option>`).join('');
+    else sel.innerHTML = PROPHET_NAMES.map((n, i) => `<option value="${i}">#${i+1} ${esc(n[1])}</option>`).join('');
+    const max = testCat === 'kalima' ? KALIMAS.length : testCat === 'dua' ? DUAS.length : PROPHET_NAMES.length;
     if (testItemIdx >= max) testItemIdx = 0;
     sel.value = String(testItemIdx);
   }
 
   function renderTestPrompt() {
-    testHintShown = false;
+    testHintShown = false; testTrShown = false;
     $('testResultBox').className = 'test-result';
     $('testCard').classList.remove('test-card-state-blue', 'test-card-state-green', 'test-card-state-red');
     $('testQariNote').textContent = '';
-
     $('testSurahSelect').style.display = testCat === 'quran' ? 'block' : 'none';
-    $('testListenBtn').style.display = testCat === 'quran' ? 'inline-flex' : 'none';
     $('testHintRow').style.display = testCat === 'quran' ? 'none' : 'flex';
     $('testTrText').style.display = 'none';
-    testTrShown = false;
 
     const mnEl = $('testMeaningText');
     mnEl.className = (prefs.lang === 'ur' || prefs.lang === 'ar') ? (prefs.lang === 'ur' ? 'ur' : 'ar') : '';
@@ -1720,29 +2420,36 @@
     if (testCat === 'quran') {
       if (!testSurahPack || !testSurahPack.ar[testItemIdx]) return;
       const a = testSurahPack.ar[testItemIdx];
-      const mn = (testSurahPack.mn[testItemIdx] && testSurahPack.mn[testItemIdx].text) || '';
       const cleanAr = stripBismillahOnAyah1(testSurahNum, a.n, a.text);
-      testCurrentExpected = cleanAr;
+      testCurrentExpected = cleanAr; testCurrentLatin = '';
       $('testPromptLabel').textContent = `SURAH ${testSurahNum} • AYAH ${a.n} / ${testSurahPack.ar.length}`;
       $('testPromptSub').textContent = `${testSurahPack.meta.englishName} (${testSurahPack.meta.name})`;
       $('testArabicText').textContent = cleanAr;
-      mnEl.textContent = mn;
+      mnEl.textContent = (testSurahPack.mn[testItemIdx] && testSurahPack.mn[testItemIdx].text) || '';
     } else if (testCat === 'kalima') {
       const k = KALIMAS[testItemIdx] || KALIMAS[0];
-      testCurrentExpected = k.ar;
+      testCurrentExpected = k.ar; testCurrentLatin = k.tr;
       $('testPromptLabel').textContent = `KALIMA ${k.num} / ${KALIMAS.length}`;
       $('testPromptSub').textContent = k.title;
       $('testArabicText').textContent = k.ar;
       $('testTrText').textContent = k.tr;
       mnEl.textContent = meaningRaw(k);
-    } else {
+    } else if (testCat === 'dua') {
       const d = DUAS[testItemIdx] || DUAS[0];
-      testCurrentExpected = d.ar;
-      $('testPromptLabel').textContent = `DUA ${testItemIdx + 1} / ${DUAS.length} • ${d.cat.toUpperCase()}`;
+      testCurrentExpected = d.ar; testCurrentLatin = d.tr;
+      $('testPromptLabel').textContent = `DUA ${testItemIdx + 1} / ${DUAS.length}`;
       $('testPromptSub').textContent = d.title;
       $('testArabicText').textContent = d.ar;
       $('testTrText').textContent = d.tr;
       mnEl.textContent = meaningRaw(d);
+    } else {
+      const n = PROPHET_NAMES[testItemIdx] || PROPHET_NAMES[0];
+      testCurrentExpected = n[0]; testCurrentLatin = n[1];
+      $('testPromptLabel').textContent = `NAME #${testItemIdx + 1} / ${PROPHET_NAMES.length}`;
+      $('testPromptSub').textContent = n[1];
+      $('testArabicText').textContent = n[0];
+      $('testTrText').textContent = n[1];
+      mnEl.textContent = n[2];
     }
 
     const hideAr = (testMode === 'memory' && !testHintShown);
@@ -1750,248 +2457,187 @@
     $('testHiddenBox').style.display = hideAr ? 'block' : 'none';
   }
 
-  function refreshTestCategory(cat) {
-    testCat = cat;
-    testItemIdx = 0;
-    document.querySelectorAll('#testCatChips .chip').forEach(c => {
-      c.classList.toggle('active', c.dataset.cat === cat);
-    });
-    if (cat === 'quran') {
-      populateTestSurahSelect();
-      loadTestSurah(testSurahNum);
-    } else {
-      populateTestItemsForNonQuran();
-      renderTestPrompt();
-    }
-  }
-
-  document.querySelectorAll('#testCatChips .chip').forEach(ch => {
-    ch.onclick = () => refreshTestCategory(ch.dataset.cat);
+  document.querySelectorAll('#testCatChips .chip').forEach(ch => ch.onclick = () => {
+    testCat = ch.dataset.cat; testItemIdx = 0;
+    document.querySelectorAll('#testCatChips .chip').forEach(c => c.classList.toggle('active', c === ch));
+    if (testCat === 'quran') { populateTestSurahSelect(); loadTestSurah(testSurahNum); }
+    else { populateNonQuranTestItems(); renderTestPrompt(); }
   });
+  $('testModeReadBtn').onclick = () => { testMode = 'read'; $('testModeReadBtn').classList.add('active'); $('testModeMemBtn').classList.remove('active'); renderTestPrompt(); };
+  $('testModeMemBtn').onclick = () => { testMode = 'memory'; $('testModeMemBtn').classList.add('active'); $('testModeReadBtn').classList.remove('active'); renderTestPrompt(); };
+  $('testShowHintBtn').onclick = () => { testHintShown = true; $('testArabicWrap').style.display = 'block'; $('testHiddenBox').style.display = 'none'; };
+  $('testShowTrBtn').onclick = () => { testTrShown = !testTrShown; $('testTrText').style.display = testTrShown ? 'block' : 'none'; };
+  $('testSurahSelect').onchange = () => { testItemIdx = 0; loadTestSurah(Number($('testSurahSelect').value) || 1); };
+  $('testItemSelect').onchange = () => { testItemIdx = Number($('testItemSelect').value) || 0; renderTestPrompt(); };
 
-  $('testModeReadBtn').onclick = () => {
-    testMode = 'read';
-    $('testModeReadBtn').classList.add('active');
-    $('testModeMemBtn').classList.remove('active');
-    renderTestPrompt();
-  };
-  $('testModeMemBtn').onclick = () => {
-    testMode = 'memory';
-    $('testModeMemBtn').classList.add('active');
-    $('testModeReadBtn').classList.remove('active');
-    renderTestPrompt();
-  };
-  $('testShowHintBtn').onclick = () => {
-    testHintShown = true;
-    $('testArabicWrap').style.display = 'block';
-    $('testHiddenBox').style.display = 'none';
-  };
-  $('testShowTrBtn').onclick = () => {
-    testTrShown = !testTrShown;
-    $('testTrText').style.display = testTrShown ? 'block' : 'none';
-  };
-  $('testSurahSelect').onchange = () => {
-    testItemIdx = 0;
-    loadTestSurah(Number($('testSurahSelect').value) || 1);
-  };
-  $('testItemSelect').onchange = () => {
-    testItemIdx = Number($('testItemSelect').value) || 0;
-    renderTestPrompt();
-  };
-  function testTotalItems() {
+  function testMaxItems() {
     if (testCat === 'quran') return testSurahPack ? testSurahPack.ar.length : 0;
     if (testCat === 'kalima') return KALIMAS.length;
-    return DUAS.length;
+    if (testCat === 'dua') return DUAS.length;
+    return PROPHET_NAMES.length;
   }
-  $('testNextBtn').onclick = () => {
-    const n = testTotalItems();
-    if (!n) return;
-    testItemIdx = (testItemIdx + 1) % n;
-    $('testItemSelect').value = String(testItemIdx);
-    renderTestPrompt();
-  };
-  $('testPrevItemBtn').onclick = () => {
-    const n = testTotalItems();
-    if (!n) return;
-    testItemIdx = (testItemIdx - 1 + n) % n;
-    $('testItemSelect').value = String(testItemIdx);
-    renderTestPrompt();
-  };
+  $('testNextBtn').onclick = () => { const n = testMaxItems(); if (!n) return; testItemIdx = (testItemIdx + 1) % n; $('testItemSelect').value = String(testItemIdx); renderTestPrompt(); };
+  $('testPrevItemBtn').onclick = () => { const n = testMaxItems(); if (!n) return; testItemIdx = (testItemIdx - 1 + n) % n; $('testItemSelect').value = String(testItemIdx); renderTestPrompt(); };
   $('testRandomBtn').onclick = () => {
-    const n = testTotalItems();
-    if (!n) return;
-    if (n > 1) {
-      let r = testItemIdx;
-      while (r === testItemIdx) r = Math.floor(Math.random() * n);
-      testItemIdx = r;
-    }
-    $('testItemSelect').value = String(testItemIdx);
-    renderTestPrompt();
+    const n = testMaxItems(); if (!n) return;
+    if (n > 1) { let r = testItemIdx; while (r === testItemIdx) r = Math.floor(Math.random() * n); testItemIdx = r; }
+    $('testItemSelect').value = String(testItemIdx); renderTestPrompt();
   };
-
   $('testResetScoreBtn').onclick = () => {
     if (!confirm('Test score 0 karna hai?')) return;
-    testStats = { total: 0, blue: 0, green: 0, red: 0 };
-    saveTestStats();
-    renderTestStats();
+    testStats = { total:0, blue:0, green:0, red:0 }; saveTestStats(); renderTestStats();
   };
 
   $('testListenBtn').onclick = async () => {
-    if (testCat !== 'quran' || !testSurahPack) return;
-    stopActiveRecog();
-    const cacheKey = `${testSurahNum}_${prefs.qari}`;
-    $('testQariNote').textContent = 'Qari audio load ho rahi hai...';
-    try {
-      if (!testAudioCache[cacheKey]) {
-        testAudioCache[cacheKey] = await ensureAudioUrls(testSurahNum);
+    stopActiveRecog(); stopSpeaking();
+    if (testCat === 'quran' && testSurahPack) {
+      const ck = `${testSurahNum}_${prefs.qari}`;
+      $('testQariNote').textContent = 'Qari audio load ho rahi hai...';
+      try {
+        if (!testAudioCache[ck]) testAudioCache[ck] = await ensureAudioUrls(testSurahNum);
+        const url = testAudioCache[ck][testItemIdx];
+        if (!url) throw new Error('Missing');
+        audioMode = 'test'; isPlaying = true;
+        qariAudio.volume = Math.min(1, Math.max(0, prefs.soundVol / 100));
+        qariAudio.src = url;
+        await qariAudio.play();
+        $('testQariNote').textContent = '🔊 Dhyan se suno — uske baad bolo!';
+        return;
+      } catch {
+        $('testQariNote').textContent = 'Qari audio nahi mili — Speaker se bol raha hoon.';
       }
-      const url = testAudioCache[cacheKey][testItemIdx];
-      if (!url) throw new Error('Missing URL');
-      audioMode = 'test';
-      isPlaying = true;
-      audioEl.src = url;
-      await audioEl.play();
-      $('testQariNote').textContent = '🔊 Dhyan se suno — uske baad bolo!';
-    } catch {
-      $('testQariNote').textContent = 'Audio nahi chal payi — internet check karo ya Qari badlo.';
     }
+    speakArabic(testCurrentExpected, testCurrentLatin);
   };
 
-  function showTestFeedback(res, heard) {
-    const box = $('testResultBox');
-    const card = $('testCard');
-    const badge = $('testResultBadge');
-    const scEl = $('testResultScore');
-    const hEl = $('testHeardText');
-    const diffEl = $('testWordDiff');
-
+  function showTestGrade(grade, score, heard, diffItems) {
+    const box = $('testResultBox'), card = $('testCard');
     card.classList.remove('test-card-state-blue', 'test-card-state-green', 'test-card-state-red');
-    box.className = 'test-result show';
-
+    box.className = 'test-result show ' + grade;
+    card.classList.add('test-card-state-' + grade);
     testStats.total += 1;
-    let grade = 'red';
-    if (res.score >= 82) {
-      grade = 'blue';
-      testStats.blue += 1;
-      badge.textContent = '🔵 BLUE — MashaAllah, Bahut Sahi!';
-    } else if (res.score >= 50) {
-      grade = 'green';
-      testStats.green += 1;
-      badge.textContent = '🟢 GREEN — Theek Hai, Aur Practice Karo!';
-    } else {
-      grade = 'red';
-      testStats.red += 1;
-      badge.textContent = '🔴 RED — Match Kam Hai, Dobara Bolo!';
-    }
-    saveTestStats();
-    renderTestStats();
-
-    box.classList.add(grade);
-    card.classList.add(`test-card-state-${grade}`);
-    scEl.textContent = `${res.score}%`;
-    hEl.innerHTML = `<strong>Mic ne suna:</strong> ${esc(heard || '(kuch sunayi nahi diya)')}`;
-    diffEl.innerHTML = res.items.map(it =>
-      `<span class="wd ${it.status}">${esc(it.raw)}</span>`
-    ).join('');
-    // Show Arabic after attempt so user can compare mistakes in memory mode too
+    if (grade === 'blue') { testStats.blue += 1; $('testResultBadge').textContent = '🔵 BLUE — Bahut Sahi!'; }
+    else if (grade === 'green') { testStats.green += 1; $('testResultBadge').textContent = '🟢 GREEN — Theek Hai!'; }
+    else { testStats.red += 1; $('testResultBadge').textContent = '🔴 RED — Dobara Koshish Karo!'; }
+    playChime(grade);
+    saveTestStats(); renderTestStats();
+    $('testResultScore').textContent = score;
+    $('testHeardText').innerHTML = heard;
+    $('testWordDiff').innerHTML = diffItems ? diffItems.map(it => `<span class="wd ${it.status}">${esc(it.raw)}</span>`).join('') : '';
     $('testArabicWrap').style.display = 'block';
     $('testHiddenBox').style.display = 'none';
   }
 
-  let testRecog = null;
-  function stopTestMicUI() {
+  document.querySelectorAll('[data-self]').forEach(btn => {
+    btn.onclick = () => {
+      const g = btn.dataset.self;
+      showTestGrade(g, g === 'blue' ? 'Self ✓' : g === 'green' ? 'Self ~' : 'Retry', 'Self-check score save ho gaya!', null);
+    };
+  });
+
+  function resetTestMicUI() {
     $('testSpeakBtn').classList.remove('listening');
     $('testSpeakBtn').textContent = '🎤 Test Start — Bol Kar Sunao';
     $('testStopMicBtn').style.display = 'none';
   }
 
-  $('testSpeakBtn').onclick = () => {
+  function startTestRecognition(tryLang = 'ar-SA', didRetry = false) {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) {
-      const box = $('testResultBox');
-      box.className = 'test-result show red';
+      $('testResultBox').className = 'test-result show red';
       $('testResultBadge').textContent = 'Mic Support Nahi Mila';
       $('testResultScore').textContent = '—';
-      $('testHeardText').textContent = 'Is browser mein bol kar check karne ka feature nahi chal raha. Android Chrome mein kholo.';
+      $('testHeardText').textContent = 'Android Chrome mein kholo, ya neeche Self-Check buttons use karo.';
       $('testWordDiff').innerHTML = '';
       return;
     }
     if (!testCurrentExpected) return;
-
-    stopAudio();
-    stopActiveRecog();
+    stopAudio(); stopSpeaking(); stopActiveRecog();
 
     const recog = new SR();
-    testRecog = recog;
-    activeRecog = recog;
-    recog.lang = 'ar-SA';
-    recog.continuous = true;
+    testRecog = recog; activeRecog = recog;
+    recog.lang = tryLang;
+    recog.continuous = false; // FIXED: avoids repeated Android Chrome network/drop errors
     recog.interimResults = true;
-    recog.maxAlternatives = 1;
+    recog.maxAlternatives = 3;
 
-    let finalTranscript = '';
-    let latestHeard = '';
-    let gotResult = false;
-
+    let bestText = '', gotAny = false, retrying = false;
     $('testSpeakBtn').classList.add('listening');
-    $('testSpeakBtn').textContent = '🎙 Sun raha hoon... Arabic mein bolo!';
+    $('testSpeakBtn').textContent = `🎙 Sun raha hoon (${tryLang})... Bolo!`;
     $('testStopMicBtn').style.display = 'flex';
     $('testResultBox').className = 'test-result show blue';
-    $('testResultBadge').textContent = '🎙 Bolte raho... jab poora ho jaye Ruk Jao dabao';
+    $('testResultBadge').textContent = '🎙 Arabic mein saaf bolo...';
     $('testResultScore').textContent = '...';
     $('testHeardText').textContent = '';
     $('testWordDiff').innerHTML = '';
 
     recog.onresult = (e) => {
-      let interim = '';
-      finalTranscript = '';
+      const alts = [];
       for (let i = 0; i < e.results.length; i++) {
-        const piece = (e.results[i][0] && e.results[i][0].transcript) || '';
-        if (e.results[i].isFinal) finalTranscript += piece + ' ';
-        else interim += piece;
+        const ro = e.results[i];
+        if (i === e.results.length - 1) {
+          for (let j = 0; j < ro.length; j++) alts.push((ro[j].transcript || '').trim());
+        }
       }
-      latestHeard = (finalTranscript + interim).trim();
-      gotResult = !!latestHeard;
-      $('testHeardText').textContent = latestHeard ? `Sun raha hoon: ${latestHeard}` : '';
+      const valid = alts.filter(Boolean);
+      if (valid.length) {
+        gotAny = true;
+        let top = valid[0], topScore = -1;
+        for (const c of valid) {
+          const sc = evaluateRecitation(testCurrentExpected, c).score;
+          if (sc > topScore) { topScore = sc; top = c; }
+        }
+        bestText = top;
+        $('testHeardText').textContent = `Sun raha hoon: ${bestText}`;
+      }
     };
 
     recog.onerror = (err) => {
-      stopTestMicUI();
-      if (err.error === 'aborted' && gotResult) return;
+      if (err.error === 'language-not-supported' && !didRetry) {
+        retrying = true;
+        startTestRecognition('ar', true);
+        return;
+      }
+      resetTestMicUI();
+      if (err.error === 'aborted' && gotAny) return;
       $('testResultBox').className = 'test-result show red';
-      $('testResultBadge').textContent = `Mic Error (${err.error})`;
+      $('testResultBadge').textContent = `Mic Problem (${err.error})`;
       $('testResultScore').textContent = '!';
-      $('testHeardText').textContent =
-        err.error === 'not-allowed' ? 'Chrome mein Mic permission Allow karo, phir try karo.' :
-        err.error === 'no-speech' ? 'Kuch sunayi nahi diya — phone ke mic ke paas saaf bolo.' :
-        'Internet aur Mic check karke dobara Test Start dabao.';
+      $('testHeardText').textContent = explainMicError(err.error);
       $('testWordDiff').innerHTML = '';
+      playChime('red');
     };
 
     recog.onend = () => {
-      stopTestMicUI();
+      if (retrying) return;
+      resetTestMicUI();
       testRecog = null;
       if (activeRecog === recog) activeRecog = null;
-      if (gotResult) {
-        const res = evaluateRecitation(testCurrentExpected, latestHeard);
-        showTestFeedback(res, latestHeard);
+      if (gotAny && bestText) {
+        const res = evaluateRecitation(testCurrentExpected, bestText);
+        const grade = res.score >= 80 ? 'blue' : res.score >= 48 ? 'green' : 'red';
+        showTestGrade(grade, `${res.score}%`, `<strong>Mic ne suna:</strong> ${esc(bestText)}`, res.items);
       }
     };
 
-    try { recog.start(); } catch { stopTestMicUI(); }
-  };
+    try { recog.start(); } catch { resetTestMicUI(); }
+  }
 
-  $('testStopMicBtn').onclick = () => {
-    if (testRecog) { try { testRecog.stop(); } catch {} }
-  };
+  $('testSpeakBtn').onclick = () => startTestRecognition('ar-SA', false);
+  $('testStopMicBtn').onclick = () => { if (testRecog) { try { testRecog.stop(); } catch {} } };
 
   $('micCheckBtn').onclick = async () => {
     const st = $('micCheckStatus');
     st.style.display = 'block';
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!window.isSecureContext) {
+      st.style.color = 'var(--red)';
+      st.textContent = '⚠️ Site HTTPS par nahi hai — apne github.io link se kholo.';
+      return;
+    }
     if (!SR) {
       st.style.color = 'var(--red)';
-      st.textContent = '❌ SpeechRecognition is browser mein nahi hai — Android Chrome use karo.';
+      st.textContent = '❌ SpeechRecognition nahi mila — Android Chrome use karo (ya Self-Check dabao).';
       return;
     }
     try {
@@ -2000,10 +2646,12 @@
         stream.getTracks().forEach(t => t.stop());
       }
       st.style.color = 'var(--green)';
-      st.textContent = '✅ Mic bilkul ready hai! Ab neeche Test Start daba kar bol sakte ho.';
+      st.textContent = '✅ Mic ready hai! Neeche Test Start daba kar Arabic mein bolo.';
+      playChime('green');
     } catch {
       st.style.color = 'var(--red)';
-      st.textContent = '⚠️ Mic permission blocked hai — Chrome lock/site icon se Microphone Allow karo.';
+      st.textContent = '⚠️ Mic permission blocked hai — Chrome lock icon se Microphone Allow karo.';
+      playChime('red');
     }
   };
 
@@ -2012,71 +2660,97 @@
   $('dlAllBtn').onclick = async () => {
     if (downloading) return;
     downloading = true;
-    const fill = $('dlProgressFill');
-    const st = $('dlStatus');
-    let okCount = 0;
+    let ok = 0;
     for (let i = 1; i <= 114; i++) {
       try {
-        st.textContent = `Downloading Surah ${i} / 114 (${prefs.lang.toUpperCase()})...`;
+        $('dlStatus').textContent = `Downloading Surah ${i} / 114 (${prefs.lang.toUpperCase()})...`;
         await fetchSurahData(i, prefs.lang);
-        okCount++;
-        fill.style.width = `${Math.round((i / 114) * 100)}%`;
+        ok++;
+        $('dlProgressFill').style.width = `${Math.round((i / 114) * 100)}%`;
       } catch {
-        st.textContent = `Network ruka Surah ${i} par (${okCount} saved). Dobara try kar lena.`;
+        $('dlStatus').textContent = `Network ruka Surah ${i} par (${ok} saved).`;
         break;
       }
-      await new Promise(r => setTimeout(r, 120));
+      await new Promise(r => setTimeout(r, 110));
     }
-    if (okCount === 114) st.textContent = `✅ Saari 114 Surahs (${prefs.lang.toUpperCase()}) offline save ho gayi!`;
+    if (ok === 114) { $('dlStatus').textContent = `✅ Saari 114 Surahs offline save ho gayi!`; playChime('green'); }
     downloading = false;
   };
   $('clearCacheBtn').onclick = async () => {
-    if (!confirm('Offline saved Surahs clear karne hain?')) return;
-    await idbClear();
+    if (!confirm('Offline Quran cache clear karna hai?')) return;
+    await idbClearKV();
     $('dlProgressFill').style.width = '0%';
-    $('dlStatus').textContent = 'Offline cache clear ho gaya.';
+    $('dlStatus').textContent = 'Cache clear ho gaya.';
   };
 
-  /* ---------- Settings Events ---------- */
-  $('setLang').onchange = () => {
-    prefs.lang = $('setLang').value;
+  /* ---------- Settings & Slider Events ---------- */
+  $('setFps').oninput = () => {
+    prefs.fpsTarget = Number($('setFps').value) || 60;
     savePrefs(); applyTheme();
+  };
+  $('setMusicVol').oninput = () => {
+    prefs.musicVol = Number($('setMusicVol').value);
+    syncVolumes(); savePrefs();
+  };
+  $('naatVolSlider').oninput = () => {
+    prefs.musicVol = Number($('naatVolSlider').value);
+    syncVolumes(); savePrefs();
+  };
+  $('setSoundVol').oninput = () => {
+    prefs.soundVol = Number($('setSoundVol').value);
+    syncVolumes(); savePrefs();
+  };
+  $('setSoundVol').onchange = () => playChime('tap');
+  $('testSoundBtn').onclick = () => { playChime('green'); showToast('Sound & Speaker Volume active!'); };
+  $('toggleSfxBtn').onclick = () => { prefs.sfxOn = !prefs.sfxOn; savePrefs(); syncVolumes(); if (prefs.sfxOn) playChime('tap'); };
+  $('setLang').onchange = () => {
+    prefs.lang = $('setLang').value; savePrefs(); applyTheme();
     renderDuas(); renderKalimas();
-    if (activeSurahNum && $('readerView').style.display !== 'none') openSurah(activeSurahNum);
+    if ($('readerView').style.display !== 'none') {
+      if (readerKind === 'surah') openSurah(readerNum);
+      else if (readerKind === 'para') openPara(readerNum);
+      else openPage(readerNum);
+    }
     if (testCat === 'quran') loadTestSurah(testSurahNum);
     else renderTestPrompt();
   };
-  $('setQari').onchange = () => {
-    prefs.qari = $('setQari').value;
-    activeAudioUrls = [];
-    testAudioCache = {};
-    savePrefs();
-    stopAudio();
-  };
+  $('setQari').onchange = () => { prefs.qari = $('setQari').value; activeAudioUrls = []; testAudioCache = {}; savePrefs(); stopAudio(); };
   $('toggleDarkBtn').onclick = () => { prefs.dark = !prefs.dark; savePrefs(); applyTheme(); };
-  $('toggle24Btn').onclick = () => { prefs.use24 = !prefs.use24; savePrefs(); applyTheme(); updateClock(); };
+  $('toggle24Btn').onclick = () => { prefs.use24 = !prefs.use24; savePrefs(); applyTheme(); updateClockText(); };
   $('setArSize').oninput = () => { prefs.arSize = Number($('setArSize').value); savePrefs(); applyTheme(); };
 
-  /* ---------- Navigation ---------- */
+  /* ---------- Stop Buttons & Kalima/Names Sub-tabs ---------- */
+  $('duaStopBtn').onclick = () => { stopSpeaking(); stopActiveRecog(); };
+  $('kalimaStopBtn').onclick = () => { stopSpeaking(); stopActiveRecog(); };
+
+  function showKalimaSub(which) {
+    const isK = which === 'kalima';
+    $('subKalimaBtn').classList.toggle('active', isK);
+    $('subNamesBtn').classList.toggle('active', !isK);
+    $('kalimaSubView').style.display = isK ? 'block' : 'none';
+    $('namesSubView').style.display = isK ? 'none' : 'block';
+  }
+  $('subKalimaBtn').onclick = () => showKalimaSub('kalima');
+  $('subNamesBtn').onclick = () => showKalimaSub('names');
+
+  /* ---------- Navigation & Quick Pills ---------- */
   let testBooted = false;
-  document.querySelectorAll('nav.bottom-nav button').forEach(btn => {
-    btn.onclick = () => {
-      const tab = btn.dataset.tab;
-      document.querySelectorAll('nav.bottom-nav button').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      $(`tab-${tab}`).classList.add('active');
-      const showPlayer = tab === 'quran' && $('readerView').style.display !== 'none';
-      $('playerBar').classList.toggle('show', showPlayer);
-      if (tab !== 'test') stopActiveRecog();
-      if (tab === 'test' && !testBooted) {
-        testBooted = true;
-        populateTestSurahSelect();
-        loadTestSurah(1);
-      }
-      window.scrollTo({ top: 0 });
-    };
-  });
+  function switchTab(tab) {
+    document.querySelectorAll('nav.bottom-nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === `tab-${tab}`));
+    const showPlayer = tab === 'quran' && readerKind === 'surah' && $('readerView').style.display !== 'none';
+    $('playerBar').classList.toggle('show', showPlayer);
+    if (tab !== 'test') stopActiveRecog();
+    if (tab === 'test' && !testBooted) { testBooted = true; populateTestSurahSelect(); loadTestSurah(1); }
+    if (tab === 'naat') refreshNaatUI();
+    window.scrollTo({ top: 0 });
+  }
+  document.querySelectorAll('nav.bottom-nav button').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+
+  $('quickNamesBtn').onclick = () => { switchTab('kalima'); showKalimaSub('names'); };
+  $('quickKalimaBtn').onclick = () => { switchTab('kalima'); showKalimaSub('kalima'); };
+  $('quickNaatBtn').onclick = () => switchTab('naat');
+  $('quickVolBtn').onclick = () => switchTab('settings');
 
   $('surahSearch').oninput = renderSurahList;
   $('duaSearch').oninput = renderDuas;
@@ -2087,6 +2761,7 @@
   renderDuas();
   renderKalimas();
   renderNames();
+  renderParas();
   renderTasbih();
   renderTestStats();
   populateTestSurahSelect();
