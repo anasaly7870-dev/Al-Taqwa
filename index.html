@@ -1,263 +1,181 @@
 
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Al-Taqwa</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080808;color:white;font-family:Arial}
-header{padding:18px;display:flex;justify-content:space-between;
-border-bottom:1px solid #a88945}
-.logo{font-size:27px;color:#d8b45e;font-weight:bold}
-main{padding:16px;max-width:750px;margin:auto}
-button,select,input{
-padding:12px;border-radius:12px;border:1px solid #b99a54;
-background:#222;color:white;margin:4px;font-size:14px}
-button:active{transform:scale(.96)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tile{background:#191919;border:1px solid #333;
-padding:20px;border-radius:18px;cursor:pointer}
-.tile strong{color:#d8b45e;font-size:18px}
-.card{background:#191919;padding:17px;border-radius:17px;margin:12px 0}
-.arabic{font-size:27px;line-height:2.1;text-align:center;color:#e5c477}
-.ai{
-width:135px;height:135px;border-radius:30px;
-font-size:42px;font-weight:bold;color:#e6c477;
-border:2px solid #d8b45e;background:#151515;
-box-shadow:0 0 22px #d8b45e44
+body{margin:0;background:#fff;color:#111;font-family:Arial,sans-serif}
+body.dark{background:#080808;color:#fff}
+.screen{min-height:100vh;padding:24px 18px}
+#welcomeScreen{
+ display:flex;flex-direction:column;align-items:center;
+ justify-content:center;text-align:center;
+ background:linear-gradient(#17100a,#8b5426,#e4b45c);
+ color:white;
 }
-input{width:95%}
-footer{text-align:center;color:#888;padding:20px;font-size:11px}
-.hidden{display:none}
+#mainScreen{display:none}
+.logo{font-size:48px;margin-bottom:15px}
+.welcome-title{font-size:30px;font-weight:bold}
+.urdu{font-size:25px;direction:rtl;margin:14px}
+.start{
+ margin-top:28px;padding:14px 40px;border:0;
+ border-radius:12px;background:#e7bd58;color:#17100a;
+ font-size:18px;font-weight:bold;
+}
+header{text-align:center;padding:12px}
+h1{color:#c69b35}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tile{
+ background:#eee;color:#111;border:1px solid #bbb;
+ border-radius:15px;padding:20px 8px;min-height:105px;
+ font-size:16px;
+}
+body.dark .tile{background:#222;color:#fff;border-color:#555}
+.tile span{display:block;font-size:28px;margin-bottom:8px}
+.ai{
+ width:76px;height:76px;border-radius:18px;
+ border:2px solid #c69b35;background:#222;color:#e5bd55;
+ font-size:24px;font-weight:bold;margin:18px auto;display:block;
+}
+.panel{display:none;padding:16px;margin-top:15px;border-radius:15px;background:#eee;color:#111}
+body.dark .panel{background:#222;color:#fff}
+button,select{padding:11px;border-radius:9px;margin:5px}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">☾ Al-Taqwa</div>
-<button onclick="theme()">◐ Theme</button>
-</header>
 
-<main>
-<div class="card">
-<div style="color:#d8b45e">INDIA • भारत</div>
-<h2 id="clock">00:00</h2>
-<div id="date"></div>
+<!-- FIRST OPEN ONLY -->
+<div id="welcomeScreen" class="screen">
+ <div class="logo">☪</div>
+ <div class="welcome-title">Al-Taqwa</div>
+ <h2>Welcome to Al-Taqwa</h2>
+ <div class="urdu">ال تقویٰ میں خوش آمدید</div>
+ <button class="start" onclick="startApp()">START</button>
 </div>
 
-<section id="home">
-<h2>Main Menu</h2>
-<div class="grid">
-<div class="tile" onclick="open('quran')"><strong>📖 Quran</strong><p>30 Para • 604 Pages</p></div>
-<div class="tile" onclick="open('namaz')"><strong>🕌 Namaz</strong><p>Complete Prayer Guide</p></div>
-<div class="tile" onclick="open('dua')"><strong>🤲 Dua</strong><p>Daily Duas</p></div>
-<div class="tile" onclick="open('tasbeeh')"><strong>📿 Tasbeeh</strong><p>Digital Counter</p></div>
-<div class="tile" onclick="open('stories')"><strong>📚 Stories</strong><p>Islamic History</p></div>
-<div class="tile" onclick="open('test')"><strong>📝 Test</strong><p>Surah & Para Quiz</p></div>
-<div class="tile" onclick="open('assistant')"><strong>AI Assistant</strong><p>Fast & Smart Voice</p></div>
-<div class="tile" onclick="open('settings')"><strong>⚙ Settings</strong><p>Preferences</p></div>
-</div>
-</section>
+<!-- MAIN APP -->
+<div id="mainScreen" class="screen">
+ <header>
+  <h1>☪ Al-Taqwa</h1>
+  <div id="clock"></div>
+ </header>
 
-<section id="section" class="hidden">
-<button onclick="back()">← Main Menu</button>
-<h2 id="heading" style="color:#d8b45e"></h2>
-<div id="content"></div>
-</section>
-</main>
-<footer>Al-Taqwa Help Assistant</footer>
+ <div class="grid">
+  <button class="tile" onclick="openPanel('quran')"><span>📖</span>Quran / قرآن</button>
+  <button class="tile" onclick="openPanel('dua')"><span>🤲</span>Dua / دعا</button>
+  <button class="tile" onclick="openPanel('namaz')"><span>🕌</span>Namaz / نماز</button>
+  <button class="tile" onclick="openPanel('tasbeeh')"><span>📿</span>Tasbeeh / تسبیح</button>
+  <button class="tile" onclick="openPanel('stories')"><span>🎧</span>Islamic Stories</button>
+  <button class="tile" onclick="openPanel('test')"><span>📝</span>Islamic Test</button>
+  <button class="tile" onclick="openPanel('settings')"><span>⚙️</span>Settings</button>
+ </div>
+
+ <button class="ai" onclick="openPanel('ai')">AI</button>
+ <p style="text-align:center">Al-Taqwa Help Assistant</p>
+
+ <section id="quran" class="panel">
+  <h2>Quran – القرآن</h2>
+  <p>Read and listen to the Holy Quran.</p>
+  <button onclick="speak('Bismillahir Rahmanir Raheem')">🔊 Listen</button>
+  <button onclick="stopAudio()">Stop</button>
+ </section>
+
+ <section id="dua" class="panel">
+  <h2>Dua – دعا</h2>
+  <p>Read, listen and practise duas.</p>
+  <button onclick="speak('Dua')">🔊 Listen</button>
+  <button onclick="startMic()">🎙 Speak</button>
+ </section>
+
+ <section id="namaz" class="panel">
+  <h2>Namaz – نماز</h2>
+  <p>Listen to prayer guidance.</p>
+  <button onclick="speak('Namaz learning')">🔊 Listen</button>
+ </section>
+
+ <section id="tasbeeh" class="panel">
+  <h2>📿 Digital Tasbeeh</h2>
+  <h1 id="count">0</h1>
+  <button onclick="countUp()">Count</button>
+  <button onclick="resetCount()">Reset</button>
+ </section>
+
+ <section id="stories" class="panel">
+  <h2>Islamic Stories</h2>
+  <button onclick="speak('Islamic stories')">🔊 Listen</button>
+ </section>
+
+ <section id="test" class="panel">
+  <h2>Islamic Test</h2>
+  <p>How many Juz are in the Quran?</p>
+  <button onclick="alert('Correct!')">30</button>
+  <button onclick="alert('Try again!')">20</button>
+ </section>
+
+ <section id="ai" class="panel">
+  <h2>AI Assistant</h2>
+  <input id="question" placeholder="Ask your question">
+  <button onclick="startMic()">🎙 Speak</button>
+  <button onclick="alert('AI service connection required')">Ask AI</button>
+ </section>
+
+ <section id="settings" class="panel">
+  <h2>Settings</h2>
+  <label>Language</label>
+  <select onchange="setLanguage(this.value)">
+   <option value="en">English</option>
+   <option value="ur">Urdu – اردو</option>
+   <option value="hi">Hindi – हिंदी</option>
+   <option value="ar">Arabic – العربية</option>
+  </select>
+  <p>Appearance</p>
+  <button onclick="document.body.classList.remove('dark')">White</button>
+  <button onclick="document.body.classList.add('dark')">Black</button>
+ </section>
+</div>
 
 <script>
-let page=1,para=1,count=0,autoTimer=null,repeatTimer=null;
-let dark=true,voiceOn=true,meaning=false;
+function startApp(){
+ document.getElementById('welcomeScreen').style.display='none';
+ document.getElementById('mainScreen').style.display='block';
+ try{localStorage.setItem('alTaqwaStarted','yes')}catch(e){}
+}
+try{
+ if(localStorage.getItem('alTaqwaStarted')==='yes') startApp();
+}catch(e){}
 
-function clock(){
-let d=new Date();
-document.getElementById('clock').innerText=
-d.toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata'});
-document.getElementById('date').innerText=
-d.toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',
-weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function openPanel(id){
+ document.querySelectorAll('.panel').forEach(p=>p.style.display='none');
+ document.getElementById(id).style.display='block';
 }
-setInterval(clock,1000);clock();
-
-function theme(){
-dark=!dark;
-document.body.style.background=dark?'#080808':'white';
-document.body.style.color=dark?'white':'#111';
-document.querySelectorAll('.card,.tile').forEach(x=>{
-x.style.background=dark?'#191919':'#eee';
-});
+let count=0;
+function countUp(){document.getElementById('count').innerText=++count}
+function resetCount(){count=0;document.getElementById('count').innerText=0}
+function speak(t){
+ if(!window.speechSynthesis)return;
+ speechSynthesis.cancel();
+ speechSynthesis.speak(new SpeechSynthesisUtterance(t));
 }
-
-function open(name){
-document.getElementById('home').classList.add('hidden');
-document.getElementById('section').classList.remove('hidden');
-document.getElementById('heading').innerText=name.toUpperCase();
-let c=document.getElementById('content');
-
-if(name==='quran'){
-c.innerHTML=`
-<div class="card">
-<h3 id="pageno">Page 1 / 604</h3>
-<p id="para">Para 1 / 30</p>
-<div class="arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-<div class="arabic">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</div>
-<div class="arabic">الرَّحْمَٰنِ الرَّحِيمِ</div>
-<div class="arabic">مَالِكِ يَوْمِ الدِّينِ</div>
-<p id="meaning">Meaning: All praise belongs to Allah, Lord of all worlds.</p>
-<button onclick="move(-1)">Previous</button>
-<button onclick="move(1)">Next</button>
-<hr>
-<button onclick="autoMode()">Auto ON/OFF</button>
-<button onclick="toggleMeaning()">Meaning ON/OFF</button>
-<button onclick="repeatPage()">Repeat</button>
-<button onclick="stopAudio()">Stop</button>
-<button onclick="listen()">▶ Listen</button>
-</div>`;
+function stopAudio(){speechSynthesis.cancel()}
+function startMic(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){alert('Microphone speech recognition is not supported');return}
+ const r=new SR();
+ r.lang='en-US';
+ r.onresult=e=>document.getElementById('question').value=e.results[0][0].transcript;
+ r.start();
 }
-else if(name==='namaz'){
-c.innerHTML=`
-<div class="card">
-<h3>Complete Namaz Guide</h3>
-<p>Choose a prayer to study:</p>
-${['Fajr','Zuhr','Asr','Maghrib','Isha','Tahajjud','Witr','Eid','Janazah','Tarawih','Ishraq','Chasht','Awwabin','Qaza','Safar','Sajda Tilawat','Sajda Sahw','Istikhara','Hajat'].map(x=>
-'<button onclick="namazInfo('+JSON.stringify(x)+')">'+x+'</button>').join('')}
-<div id="namazInfo"></div>
-</div>`;
+function setLanguage(lang){
+ document.documentElement.lang=lang;
+ document.documentElement.dir=(lang==='ur'||lang==='ar')?'rtl':'ltr';
 }
-else if(name==='dua'){
-c.innerHTML=`<div class="card"><h3>Daily Dua Library</h3>
-${['Morning Dua','Evening Dua','Eating Dua','Sleeping Dua','Travel Dua','Illness Dua','After Prayer Dua','Entering Home','Leaving Home'].map(x=>'<button onclick="duaInfo('+JSON.stringify(x)+')">'+x+'</button>').join('')}
-<div id="duaInfo"></div></div>`;
-}
-else if(name==='tasbeeh'){
-c.innerHTML=`<div class="card">
-<h3>سُبْحَانَ اللَّهِ</h3>
-<h1 id="counter" style="font-size:60px;text-align:center">0</h1>
-<button onclick="addCount()">📿 COUNT</button>
-<button onclick="resetCount()">RESET</button>
-</div>`;
-}
-else if(name==='stories'){
-c.innerHTML=`<div class="card"><h3>Islamic Stories</h3>
-${['Prophet Adam','Prophet Nuh','Prophet Ibrahim','Prophet Musa','Prophet Isa','Prophet Yusuf','Prophet Muhammad ﷺ','Islamic History'].map(x=>'<p>'+x+'</p>').join('')}
-<p>Verified story content and narration are to be connected.</p>
-</div>`;
-}
-else if(name==='test'){
-c.innerHTML=`<div class="card">
-<h3>Quran Test</h3>
-<select id="testtype"><option>Surah Test</option><option>Para Test</option></select>
-<p>الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</p>
-<p>Which Surah contains this opening?</p>
-<button onclick="testAnswer(true)">Al-Fatiha</button>
-<button onclick="testAnswer(false)">An-Nas</button>
-<div id="result"></div>
-</div>`;
-}
-else if(name==='assistant'){
-c.innerHTML=`<div class="card" style="text-align:center">
-<button class="ai" onclick="voiceInput()">AI</button>
-<p>Al-Taqwa Help Assistant</p>
-<button onclick="setMode('Fast')">Fast</button>
-<button onclick="setMode('Smart')">Smart</button>
-<input id="question" placeholder="Ask anything">
-<button onclick="ask()">Ask AI</button>
-<p id="reply"></p>
-<hr>
-<label>Voice speed</label>
-<input type="range" min=".5" max="2" step=".1" value="1" id="speed">
-<label>Voice pitch</label>
-<input type="range" min=".5" max="2" step=".1" value="1" id="pitch">
-<button onclick="say('Assalamu Alaikum! Welcome to Al-Taqwa.')">Test Voice</button>
-</div>`;
-}
-else{
-c.innerHTML=`<div class="card"><h3>Settings</h3>
-<button onclick="theme()">Change Theme</button>
-<p>Language and account setup will be connected.</p></div>`;
-}
-}
-
-function back(){
-stopAudio();
-document.getElementById('section').classList.add('hidden');
-document.getElementById('home').classList.remove('hidden');
-}
-function move(n){
-page=Math.max(1,Math.min(604,page+n));
-para=Math.min(30,Math.floor((page-1)*30/604)+1);
-document.getElementById('pageno').innerText='Page '+page+' / 604';
-document.getElementById('para').innerText='Para '+para+' / 30';
-}
-function autoMode(){
-if(autoTimer){clearInterval(autoTimer);autoTimer=null;return;}
-autoTimer=setInterval(()=>{
-if(page>=604){stopAudio();return;}
-move(1);
-},5000);
-}
-function toggleMeaning(){
-meaning=!meaning;
-document.getElementById('meaning').style.display=meaning?'block':'none';
-}
-function repeatPage(){
-if(repeatTimer){clearInterval(repeatTimer);repeatTimer=null;return;}
-say('Repeating current Quran page');
-repeatTimer=setInterval(()=>say('Repeat current page'),5000);
-}
-function stopAudio(){
-clearInterval(autoTimer);autoTimer=null;
-clearInterval(repeatTimer);repeatTimer=null;
-if('speechSynthesis'in window)speechSynthesis.cancel();
-}
-function listen(){say('Alhamdulillahi Rabbil Alamin. Ar Rahmanir Rahim. Maliki Yawmid Din.');}
-function say(t){
-if(!voiceOn)return;
-speechSynthesis.cancel();
-let u=new SpeechSynthesisUtterance(t);
-u.rate=Number(document.getElementById('speed')?.value||1);
-u.pitch=Number(document.getElementById('pitch')?.value||1);
-speechSynthesis.speak(u);
-}
-function addCount(){
-count++;
-document.getElementById('counter').innerText=count;
-}
-function resetCount(){
-count=0;
-document.getElementById('counter').innerText=0;
-}
-function namazInfo(n){
-document.getElementById('namazInfo').innerText=
-n+': Prayer lesson content must be added from a verified Islamic source.';
-}
-function duaInfo(n){
-document.getElementById('duaInfo').innerText=
-n+': Arabic text, translation and verified audio to be added.';
-}
-function testAnswer(correct){
-document.getElementById('result').innerText=
-correct?'Correct answer!':'Wrong answer. Try again.';
-}
-function setMode(m){
-document.getElementById('reply').innerText=m+' Mode selected.';
-}
-function ask(){
-document.getElementById('reply').innerText=
-'Connect a secure AI backend to answer: '+document.getElementById('question').value;
-}
-function voiceInput(){
-let R=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!R){alert('Voice input unavailable in this browser');return;}
-let r=new R();r.lang='hi-IN';
-r.onresult=e=>{
-document.getElementById('question').value=e.results[0][0].transcript;
-};
-r.start();
-}
+setInterval(()=>{
+ document.getElementById('clock').innerText=
+ new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata'});
+},1000);
 </script>
 </body>
 </html>
